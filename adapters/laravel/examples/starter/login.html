@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio · Editor sign in</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background: #f2f6f3;
+        color: #19352b;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      form {
+        width: min(90%, 400px);
+        background: white;
+        padding: 36px;
+        border: 1px solid #dce5df;
+        border-radius: 16px;
+      }
+      h1 {
+        font-size: 30px;
+        letter-spacing: -0.05em;
+        margin: 4px 0 30px;
+      }
+      b {
+        color: #497465;
+        font-weight: 600;
+      }
+      label {
+        font-size: 14px;
+      }
+      input,
+      button {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid #b5c8bf;
+        font: inherit;
+        margin-top: 8px;
+      }
+      button {
+        color: white;
+        background: #195742;
+        cursor: pointer;
+        margin-top: 20px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <form action="/login" method="post">
+      <b>Studio · Media library</b>
+      <h1>Editor sign in</h1>
+      <label
+        >Password<input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          required
+      /></label>
+      <button>Open gallery</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,858 @@
+package github.com/nicolasvlachos/nvl-media/media media
+const AVIF ImageFormat = "avif"
+type Action string
+type Actor struct comparable=true
+  Type string embedded=false ""
+  ID string embedded=false ""
+func (Actor).Valid() bool
+func AllowOwners(can func(context.Context, Actor, OwnerRef) error, workers ...Actor) Authorizer
+func AllowSignedIn(workers ...Actor) Authorizer
+func AnyOwner() OwnerResolver
+type Asset struct comparable=false
+  ID AssetID embedded=false ""
+  Disk string embedded=false ""
+  Key string embedded=false ""
+  Filename string embedded=false ""
+  MIME string embedded=false ""
+  Size int64 embedded=false ""
+  SHA256 string embedded=false ""
+  Visibility Visibility embedded=false ""
+  Reusable bool embedded=false ""
+  Origin OwnerRef embedded=false ""
+  OriginSlot string embedded=false ""
+  Uploader Actor embedded=false ""
+  Revision Revision embedded=false ""
+  CreatedAt time.Time embedded=false ""
+  UpdatedAt time.Time embedded=false ""
+  Presentation Presentation embedded=false ""
+  Definitions []Conversion embedded=false ""
+  Deleted bool embedded=false ""
+func (Asset).Clone() Asset
+func (Asset).Lifecycle() Lifecycle
+func (Asset).Summary() Summary
+type AssetID string
+func (AssetID).Valid() bool
+const AttachAction Action = "attach"
+type AttachInput struct comparable=false
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Collection string embedded=false ""
+  Locale string embedded=false ""
+  AssetID AssetID embedded=false ""
+  Position int embedded=false ""
+  PinRevision bool embedded=false ""
+  Metadata map[string]string embedded=false ""
+type Attachment struct comparable=false
+  ID AttachmentID embedded=false ""
+  AssetID AssetID embedded=false ""
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Locale string embedded=false ""
+  Position int embedded=false ""
+  Collection string embedded=false ""
+  PinnedRevision Revision embedded=false ""
+  Pin *PinSnapshot embedded=false "json:\"-\""
+  Metadata map[string]string embedded=false ""
+func (Attachment).Clone() Attachment
+type AttachmentID string
+func (AttachmentID).Valid() bool
+type Authorizer interface{Authorize(context.Context, Actor, Action, Target) error}
+type AuthorizerFunc func(context.Context, Actor, Action, Target) error
+func (AuthorizerFunc).Authorize(c context.Context, a Actor, op Action, t Target) error
+const Available Lifecycle = "available"
+type BeginUpload struct comparable=true
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Filename string embedded=false ""
+  Size int64 embedded=false ""
+  PartSize int64 embedded=false ""
+  SHA256 string embedded=false ""
+  TTL time.Duration embedded=false ""
+const CatalogAction Action = "catalog"
+type CatalogPage struct comparable=false
+  Assets []Summary embedded=false "json:\"assets\""
+  Next AssetID embedded=false "json:\"next,omitempty\""
+type Check struct comparable=true
+  Name string embedded=false ""
+  Passed bool embedded=false ""
+  Detail string embedded=false ""
+const CompleteUploadJob JobKind = "complete_upload"
+type Config struct comparable=false
+  Observe func(Observation) embedded=false ""
+  Disks map[string]Disk embedded=false ""
+  Slots map[string][]Slot embedded=false ""
+  Repo Repository embedded=false ""
+  Auth Authorizer embedded=false ""
+  Owners OwnerResolver embedded=false ""
+  Scanner Scanner embedded=false ""
+  Processor Processor embedded=false ""
+  TempDir string embedded=false ""
+  Clock func() time.Time embedded=false ""
+  StageTTL time.Duration embedded=false ""
+  ThumbnailGrace time.Duration embedded=false ""
+  WorkLease time.Duration embedded=false ""
+  StagingDisk string embedded=false ""
+  Types []FileType embedded=false ""
+  OnEvent func(context.Context, Event) embedded=false ""
+  BeforeCommit func(context.Context, Event) error embedded=false ""
+  Fetcher Fetcher embedded=false ""
+func (Config).Validate() error
+type Conversion struct comparable=true
+  Label string embedded=false ""
+  MaxWidth int embedded=false ""
+  MaxHeight int embedded=false ""
+  Format ImageFormat embedded=false ""
+  Fit Fit embedded=false ""
+  Quality int embedded=false ""
+  Set string embedded=false "json:\",omitempty\""
+  Placeholder bool embedded=false "json:\",omitempty\""
+const ConversionFailed ConversionState = "failed"
+type ConversionInputValidator interface{ValidateInput(mime string) error}
+const ConversionObsolete ConversionState = "obsolete"
+const ConversionPending ConversionState = "pending"
+const ConversionProcessing ConversionState = "processing"
+type ConversionReader interface{SlotAssets(ownerType string, slot string, after AssetID, limit int) ([]Asset, error)}
+const ConversionReady ConversionState = "ready"
+type ConversionState string
+type ConversionStatus struct comparable=true
+  Label string embedded=false "json:\"label\""
+  Revision Revision embedded=false "json:\"revision\""
+  State ConversionState embedded=false "json:\"state\""
+type ConversionValidator interface{ValidateConversion(Conversion) error}
+type ConversionWriter interface{DeleteVariation(AssetID, string, Revision) error; SaveRevision(Asset) error}
+const ConvertAction Action = "convert"
+const DeleteAction Action = "delete"
+const Deleted Lifecycle = "deleted"
+const DetachAction Action = "detach"
+type Disk struct comparable=true
+  Store Store embedded=false ""
+  Prefix string embedded=false ""
+  AllowPublic bool embedded=false ""
+  AllowPrivate bool embedded=false ""
+  AllowAnonymousRead bool embedded=false ""
+  PhysicallyPrivate bool embedded=false ""
+  PublicBaseURL string embedded=false ""
+  AllowProviderLinks bool embedded=false ""
+  MaximumTTL time.Duration embedded=false ""
+type Download struct comparable=true
+  Body io.ReadCloser embedded=false ""
+  Filename string embedded=false ""
+  MIME string embedded=false ""
+  ETag string embedded=false ""
+  Size int64 embedded=false ""
+  Revision Revision embedded=false ""
+  Visibility Visibility embedded=false ""
+const DownloadAction Action = "download"
+type DownloadRequest struct comparable=true
+  Owner OwnerRef embedded=false "json:\"owner\""
+  Slot string embedded=false "json:\"slot\""
+  AssetID AssetID embedded=false "json:\"asset_id\""
+  AttachmentID AttachmentID embedded=false "json:\"attachment_id,omitempty\""
+  Label string embedded=false "json:\"variation,omitempty\""
+  Library bool embedded=false "json:\"library,omitempty\""
+var ErrConflict error
+var ErrFetch error
+var ErrForbidden error
+var ErrInUse error
+var ErrInvalid error
+var ErrLimit error
+var ErrNotFound error
+var ErrObjectExists error
+var ErrStale error
+var ErrWriteConflict error
+type Event struct comparable=false
+  Kind EventKind embedded=false ""
+  At time.Time embedded=false ""
+  Actor Actor embedded=false ""
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Asset Summary embedded=false ""
+  Attachment AttachmentID embedded=false ""
+  Reused bool embedded=false ""
+  Label string embedded=false ""
+const EventAdded EventKind = "asset.added"
+const EventAttached EventKind = "asset.attached"
+const EventConversionFailed EventKind = "conversion.failed"
+const EventConverted EventKind = "conversion.ready"
+const EventDeleted EventKind = "asset.deleted"
+const EventDetached EventKind = "asset.detached"
+type EventKind string
+const EventReplaced EventKind = "asset.replaced"
+type EventTransactions interface{UpdateWithEvents(context.Context, func(context.Context, WriteTx) error) error}
+type Fetcher interface{Fetch(ctx context.Context, url string) (RemoteFile, error)}
+type FileInfo struct comparable=true
+  Filename string embedded=false ""
+  MIME string embedded=false ""
+  SHA256 string embedded=false ""
+  Size int64 embedded=false ""
+type FileType struct comparable=false
+  MIME string embedded=false ""
+  Extensions []string embedded=false ""
+  Match func(header []byte) bool embedded=false ""
+type Fit string
+const FitCrop Fit = "crop"
+const FitInside Fit = "inside"
+type FormatChecker interface{CheckFormat(context.Context, ImageFormat) error}
+const GenerateJob JobKind = "generate"
+type ImageFormat string
+const ImportAction Action = "import"
+type ImportInput struct comparable=false
+  URL string embedded=false ""
+  Upload UploadInput embedded=false ""
+  Placement *Placement embedded=false ""
+  Replace bool embedded=false ""
+const JPEG ImageFormat = "jpeg"
+type Job struct comparable=true
+  ID JobID embedded=false ""
+  Kind JobKind embedded=false ""
+  State JobState embedded=false ""
+  AssetID AssetID embedded=false ""
+  UploadID UploadID embedded=false ""
+  Revision Revision embedded=false ""
+  Label string embedded=false ""
+  Force bool embedded=false "json:\",omitempty\""
+  Attempts int embedded=false ""
+  MaxAttempts int embedded=false ""
+  VerificationFailures int embedded=false "json:\"VerificationFailures,omitempty\""
+  RunAt time.Time embedded=false ""
+  LeaseUntil time.Time embedded=false ""
+  LeaseToken string embedded=false ""
+  FailureCode string embedded=false ""
+const JobFailed JobState = "failed"
+type JobID string
+func (JobID).Valid() bool
+type JobInfo struct comparable=true
+  ID JobID embedded=false "json:\"id\""
+  Kind JobKind embedded=false "json:\"kind\""
+  State JobState embedded=false "json:\"state\""
+  AssetID AssetID embedded=false "json:\"asset_id,omitempty\""
+  UploadID UploadID embedded=false "json:\"upload_id,omitempty\""
+  Revision Revision embedded=false "json:\"revision,omitempty\""
+  Label string embedded=false "json:\"label,omitempty\""
+  Attempts int embedded=false "json:\"attempts\""
+  MaxAttempts int embedded=false "json:\"max_attempts\""
+  RunAt time.Time embedded=false "json:\"run_at\""
+  FailureCode string embedded=false "json:\"failure_code,omitempty\""
+type JobKind string
+const JobPending JobState = "pending"
+const JobRunning JobState = "running"
+type JobState string
+const JobSucceeded JobState = "succeeded"
+const LibraryAction Action = "library"
+const LibraryByID LibraryOrder = "id"
+const LibraryByName LibraryOrder = "name"
+type LibraryCursor string
+func (LibraryCursor).Valid(order LibraryOrder) bool
+type LibraryFilter struct comparable=true
+  Text string embedded=false ""
+  Tag string embedded=false ""
+  MIME string embedded=false ""
+  Order LibraryOrder embedded=false ""
+  From time.Time embedded=false ""
+  Before time.Time embedded=false ""
+  Unused bool embedded=false ""
+  Limit int embedded=false ""
+  After LibraryCursor embedded=false ""
+type LibraryItem struct comparable=false
+  Asset Summary embedded=false ""
+  Origin OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Variations []VariationSummary embedded=false ""
+const LibraryNewest LibraryOrder = "newest"
+const LibraryOldest LibraryOrder = "oldest"
+type LibraryOrder string
+func (LibraryOrder).Valid() bool
+type LibraryPage struct comparable=false
+  Items []LibraryItem embedded=false ""
+  Next LibraryCursor embedded=false ""
+type LibraryPosition struct comparable=true
+  ID AssetID embedded=false ""
+  Filename string embedded=false ""
+  CreatedAt time.Time embedded=false ""
+type LibraryReader interface{Library(origins []OwnerRef, filter LibraryFilter, after *LibraryPosition) (LibraryRows, error)}
+type LibraryRows struct comparable=false
+  Assets []Asset embedded=false ""
+  Variations []Variation embedded=false ""
+type Lifecycle string
+type LinkSigner struct comparable=false
+func (*LinkSigner).BoundTo(s *Service) bool
+func (*LinkSigner).Issue(ctx context.Context, actor Actor, in DownloadRequest, ttl time.Duration) (string, error)
+func (*LinkSigner).Open(ctx context.Context, grant string) (Download, error)
+type MaintenanceReader interface{SupersededAssets(owner OwnerRef, before time.Time, after AssetID, limit int) ([]Asset, error); UnusedAssets(owner OwnerRef, before time.Time, library bool, after AssetID, limit int) ([]Asset, error)}
+const MetadataAction Action = "metadata"
+type MetadataPatch struct comparable=true
+  Filename *string embedded=false "json:\"filename,omitempty\""
+  Tags *[]string embedded=false "json:\"tags,omitempty\""
+  Metadata *map[string]string embedded=false "json:\"metadata,omitempty\""
+  Translations *map[string]Translation embedded=false "json:\"translations,omitempty\""
+const MultipartAction Action = "multipart"
+func New(c Config) (*Service, error)
+func NewLinkSigner(s *Service, secret []byte, endpoint string, maximumTTL time.Duration) (*LinkSigner, error)
+func NoScanning() Scanner
+const ObjectGarbage ObjectState = "garbage"
+const ObjectLive ObjectState = "live"
+const ObjectProtected ObjectState = "protected"
+type ObjectRecord struct comparable=true
+  Disk string embedded=false ""
+  Key string embedded=false ""
+  State ObjectState embedded=false ""
+  CreatedAt time.Time embedded=false ""
+  NotBefore time.Time embedded=false ""
+  Attempts int embedded=false ""
+  WriteConfirmed bool embedded=false ""
+  ExpectedSHA256 string embedded=false ""
+const ObjectRemoved ObjectState = "removed"
+const ObjectStaging ObjectState = "staging"
+type ObjectState string
+type Observation struct comparable=true
+  Operation string embedded=false ""
+  Outcome string embedded=false ""
+  Duration time.Duration embedded=false ""
+  Entry time.Duration embedded=false ""
+  Bytes int64 embedded=false ""
+  Examined int embedded=false ""
+  Removed int embedded=false ""
+  Failed int embedded=false ""
+type Owner interface{MediaOwner() OwnerRef}
+type OwnerHandle struct comparable=true
+func (OwnerHandle).Slot(name string) SlotHandle
+type OwnerRef struct comparable=true
+  Type string embedded=false ""
+  ID string embedded=false ""
+func (OwnerRef).MediaOwner() OwnerRef
+func (OwnerRef).Valid() bool
+type OwnerResolver interface{Admit(context.Context, OwnerRef) error}
+type OwnerResolverFunc func(context.Context, OwnerRef) error
+func (OwnerResolverFunc).Admit(c context.Context, o OwnerRef) error
+type OwnerTransactions interface{UpdateOwner(context.Context, func(context.Context, WriteTx) error) error}
+const PNG ImageFormat = "png"
+func ParseAssetID(raw string) (AssetID, error)
+func ParseAttachmentID(raw string) (AttachmentID, error)
+func ParseJobID(raw string) (JobID, error)
+func ParseUploadID(raw string) (UploadID, error)
+type PinSnapshot struct comparable=false
+  Filename string embedded=false "json:\"filename\""
+  Presentation Presentation embedded=false "json:\"presentation\""
+  UpdatedAt time.Time embedded=false "json:\"updated_at\""
+type PlacedMedia struct comparable=false
+  Attachment Attachment embedded=false ""
+  Asset Summary embedded=false ""
+  Variations []VariationSummary embedded=false ""
+func Placeholder(variations []VariationSummary, set string) string
+type Placement struct comparable=false
+  Collection string embedded=false ""
+  Locale string embedded=false ""
+  Position int embedded=false ""
+  PinRevision bool embedded=false ""
+  Metadata map[string]string embedded=false ""
+type Presentation struct comparable=false
+  Tags []string embedded=false "json:\"tags,omitempty\""
+  Metadata map[string]string embedded=false "json:\"metadata,omitempty\""
+  Translations map[string]Translation embedded=false "json:\"translations,omitempty\""
+func (Presentation).Clone() Presentation
+const Private Visibility = "private"
+type Processor interface{Convert(context.Context, io.Reader, io.Writer, Conversion) (width int, height int, mime string, err error)}
+type ProviderSigner interface{PresignGet(context.Context, string, time.Duration) (string, error)}
+type PruneReport struct comparable=true
+  Examined int embedded=false ""
+  Pruned int embedded=false ""
+  Denied int embedded=false ""
+  Next AssetID embedded=false ""
+const Public Visibility = "public"
+const PublishAction Action = "publish"
+const PurgeAction Action = "purge"
+const PurgeJob JobKind = "purge"
+type ReadTx interface{Asset(AssetID) (Asset, error); Attachment(AttachmentID) (Attachment, error); Catalog(afterID AssetID, limit int) ([]Asset, error); DigestCandidates(disk string, digest string, limit int) ([]Asset, error); DueJobs(now time.Time, limit int) ([]Job, error); DueObjects(now time.Time, limit int) ([]ObjectRecord, error); DueUploads(time.Time, int) ([]UploadSession, error); HasPin(AssetID, Revision) (bool, error); Job(JobID) (Job, error); Object(disk string, key string) (ObjectRecord, error); OwnerAttachments(OwnerRef) ([]Attachment, error); Revision(AssetID, Revision) (Asset, error); Revisions(AssetID) ([]Asset, error); Slot(OwnerRef, string) ([]Attachment, error); SlotSources(owner OwnerRef, slot string, withMedia bool) (SlotSources, error); UploadSession(UploadID) (UploadSession, error); Usages(AssetID) ([]Attachment, error); Variations(AssetID) ([]Variation, error)}
+type RebuildFilter struct comparable=true
+  OwnerType string embedded=false ""
+  Slot string embedded=false ""
+  Force bool embedded=false ""
+  DryRun bool embedded=false ""
+  After AssetID embedded=false ""
+  Limit int embedded=false ""
+type RebuildReport struct comparable=true
+  Examined int embedded=false ""
+  Queued int embedded=false ""
+  Denied int embedded=false ""
+  Conflicts int embedded=false ""
+  Next AssetID embedded=false ""
+const ReconcileAction Action = "reconcile"
+type ReconcileReport struct comparable=true
+  Examined int embedded=false ""
+  Removed int embedded=false ""
+  Failed int embedded=false ""
+const RelocateAction Action = "relocate"
+type RelocateInput struct comparable=true
+  AssetID AssetID embedded=false ""
+  ExpectedRevision Revision embedded=false ""
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+type RemoteFile struct comparable=true
+  Body io.ReadCloser embedded=false ""
+  Filename string embedded=false ""
+  Size int64 embedded=false ""
+const ReplaceAction Action = "replace"
+type ReplaceInput struct comparable=true
+  AssetID AssetID embedded=false ""
+  ExpectedRevision Revision embedded=false ""
+  Filename string embedded=false ""
+  Body io.Reader embedded=false ""
+  SkipConversions bool embedded=false ""
+  ExpectedSize int64 embedded=false ""
+  ExpectedSHA256 string embedded=false ""
+type Repository interface{Read(context.Context, func(ReadTx) error) error; Update(context.Context, func(WriteTx) error) error}
+func Responsive(set string, format ImageFormat, quality int, widths ...int) []Conversion
+const ReuseAction Action = "reuse"
+type Revision int64
+type RevisionFilter struct comparable=true
+  Owner OwnerRef embedded=false ""
+  Before time.Time embedded=false ""
+  After AssetID embedded=false ""
+  Limit int embedded=false ""
+  DryRun bool embedded=false ""
+type Scanner interface{Scan(context.Context, io.Reader) error}
+type ScannerChecker interface{Check(context.Context) error}
+type ScannerFunc func(context.Context, io.Reader) error
+func (ScannerFunc).Scan(c context.Context, r io.Reader) error
+type Service struct comparable=false
+func (*Service).AbortMultipart(ctx context.Context, actor Actor, id UploadID) error
+func (*Service).Attach(ctx context.Context, actor Actor, in AttachInput) (Attachment, error)
+func (*Service).BeginMultipart(ctx context.Context, actor Actor, in BeginUpload) (SessionInfo, error)
+func (*Service).Catalog(ctx context.Context, actor Actor, after AssetID, limit int) (CatalogPage, error)
+func (*Service).ClearSlot(ctx context.Context, actor Actor, o OwnerRef, slot string) error
+func (*Service).CompleteMultipart(ctx context.Context, actor Actor, id UploadID, placement *Placement) (UploadResult, error)
+func (*Service).Copy(ctx context.Context, actor Actor, source DownloadRequest, destination UploadInput, placement *Placement) (UploadResult, error)
+func (*Service).DeleteUnused(ctx context.Context, actor Actor, id AssetID) error
+func (*Service).DescribeSlot(ctx context.Context, actor Actor, o OwnerRef, slot string) (SlotDescription, error)
+func (*Service).Detach(ctx context.Context, actor Actor, o OwnerRef, slot string, attachmentID AttachmentID) error
+func (*Service).DetachOwner(ctx context.Context, actor Actor, o OwnerRef) error
+func (*Service).DirectURL(ctx context.Context, actor Actor, in DownloadRequest) (string, error)
+func (*Service).Doctor(ctx context.Context, actor Actor) ([]Check, error)
+func (*Service).For(o Owner) OwnerHandle
+func (*Service).Generate(ctx context.Context, actor Actor, id AssetID, label string, expectedRevision Revision) (result Variation, resultErr error)
+func (*Service).Import(ctx context.Context, actor Actor, in ImportInput) (UploadResult, error)
+func (*Service).ListSlot(ctx context.Context, actor Actor, o OwnerRef, slot string) ([]Attachment, error)
+func (*Service).ListSlotMedia(ctx context.Context, actor Actor, o OwnerRef, slot string) ([]PlacedMedia, error)
+func (*Service).MultipartStatus(ctx context.Context, actor Actor, id UploadID) (SessionInfo, error)
+func (*Service).Open(ctx context.Context, actor Actor, o OwnerRef, slot string, id AssetID, label string) (io.ReadCloser, string, error)
+func (*Service).OpenDownload(ctx context.Context, actor Actor, in DownloadRequest) (Download, error)
+func (*Service).OpenPublicDownload(ctx context.Context, in DownloadRequest) (Download, error)
+func (*Service).ProviderURL(ctx context.Context, actor Actor, in DownloadRequest, ttl time.Duration) (string, error)
+func (*Service).PruneMultipart(ctx context.Context, actor Actor, limit int) (int, error)
+func (*Service).PruneRevisions(ctx context.Context, actor Actor, f RevisionFilter) (PruneReport, error)
+func (*Service).PruneUnused(ctx context.Context, actor Actor, f UnusedFilter) (PruneReport, error)
+func (*Service).PurgeDeleted(ctx context.Context, actor Actor, id AssetID) error
+func (*Service).PutPart(ctx context.Context, actor Actor, id UploadID, number int, digest string, body io.Reader) (SessionInfo, error)
+func (*Service).QueueConversion(ctx context.Context, actor Actor, id AssetID, label string) (Job, error)
+func (*Service).QueueMultipartCompletion(ctx context.Context, actor Actor, id UploadID, placement Placement) (JobID, error)
+func (*Service).ReadAsset(ctx context.Context, actor Actor, id AssetID) (Summary, error)
+func (*Service).ReadJob(ctx context.Context, actor Actor, id JobID) (JobInfo, error)
+func (*Service).RebuildConversions(ctx context.Context, actor Actor, f RebuildFilter) (RebuildReport, error)
+func (*Service).Reconcile(ctx context.Context, actor Actor, limit int) (result ReconcileReport, resultErr error)
+func (*Service).Relocate(ctx context.Context, actor Actor, in RelocateInput) (Asset, error)
+func (*Service).Reorder(ctx context.Context, actor Actor, o OwnerRef, slot string, ids []AttachmentID) error
+func (*Service).ReplaceSingle(ctx context.Context, actor Actor, in AttachInput) (Attachment, error)
+func (*Service).ReplaceSource(ctx context.Context, actor Actor, in ReplaceInput) (Asset, error)
+func (*Service).RetryJob(ctx context.Context, actor Actor, id JobID) (JobInfo, error)
+func (*Service).RunNext(ctx context.Context, actor Actor) (result WorkerResult, resultErr error)
+func (*Service).SearchLibrary(ctx context.Context, actor Actor, origins []OwnerRef, f LibraryFilter) (LibraryPage, error)
+func (*Service).Sync(ctx context.Context, actor Actor, o OwnerRef, slot string, placements []AttachInput) ([]Attachment, error)
+func (*Service).UnusedAssets(ctx context.Context, actor Actor, f UnusedFilter) (UnusedPage, error)
+func (*Service).UpdateMetadata(ctx context.Context, actor Actor, id AssetID, p MetadataPatch) (Summary, error)
+func (*Service).Upload(ctx context.Context, actor Actor, in UploadInput) (Asset, error)
+func (*Service).UploadAndAttach(ctx context.Context, actor Actor, in UploadInput, placement Placement) (UploadResult, error)
+func (*Service).UploadAndReplaceSingle(ctx context.Context, actor Actor, in UploadInput, placement Placement) (UploadResult, error)
+func (*Service).Usages(ctx context.Context, actor Actor, id AssetID) ([]Attachment, error)
+type SessionInfo struct comparable=false
+  ID UploadID embedded=false ""
+  Size int64 embedded=false ""
+  PartSize int64 embedded=false ""
+  Received []int embedded=false ""
+  ExpiresAt time.Time embedded=false ""
+  State UploadState embedded=false ""
+  Result AssetID embedded=false ""
+const SignAction Action = "sign"
+type SizeError struct comparable=true
+  MaxBytes int64 embedded=false ""
+func (SizeError).Error() string
+func (SizeError).Unwrap() error
+type Slot struct comparable=false
+  Name string embedded=false ""
+  Disk string embedded=false ""
+  Folder string embedded=false ""
+  Visibility Visibility embedded=false ""
+  Reusable bool embedded=false ""
+  MaxFiles int embedded=false ""
+  MaxBytes int64 embedded=false ""
+  MIMEs []string embedded=false ""
+  Conversions []Conversion embedded=false ""
+  AutoConvert bool embedded=false ""
+  Accept func(context.Context, FileInfo, io.Reader) error embedded=false ""
+  Fallbacks map[string]string embedded=false ""
+type SlotDescription struct comparable=false
+  Name string embedded=false "json:\"name\""
+  Visibility Visibility embedded=false "json:\"visibility\""
+  Reusable bool embedded=false "json:\"reusable\""
+  MaxFiles int embedded=false "json:\"max_files\""
+  MaxBytes int64 embedded=false "json:\"max_bytes\""
+  MIMEs []string embedded=false "json:\"mimes\""
+  ConversionLabels []string embedded=false "json:\"conversion_labels\""
+  ConversionMIMEs []string embedded=false "json:\"conversion_mimes\""
+  AutoConvert bool embedded=false "json:\"auto_convert\""
+  Multipart bool embedded=false "json:\"multipart\""
+  FallbackURLs map[string]string embedded=false "json:\"fallback_urls,omitempty\""
+type SlotHandle struct comparable=true
+func (SlotHandle).Attach(ctx context.Context, a Actor, id AssetID, p Placement) (Attachment, error)
+func (SlotHandle).Conversion(ctx context.Context, a Actor, id AttachmentID, job JobID) (ConversionStatus, error)
+func (SlotHandle).Describe(ctx context.Context, a Actor) (SlotDescription, error)
+func (SlotHandle).Detach(ctx context.Context, a Actor, id AttachmentID) error
+func (SlotHandle).Import(ctx context.Context, a Actor, url string) (UploadResult, error)
+func (SlotHandle).List(ctx context.Context, a Actor) ([]PlacedMedia, error)
+func (SlotHandle).Open(ctx context.Context, a Actor, id AttachmentID, label string) (Download, error)
+func (SlotHandle).Replace(ctx context.Context, a Actor, filename string, body io.Reader) (UploadResult, error)
+func (SlotHandle).URL(ctx context.Context, a Actor, label string, link func(context.Context, Actor, DownloadRequest) (string, error)) (string, error)
+func (SlotHandle).Upload(ctx context.Context, a Actor, filename string, body io.Reader) (UploadResult, error)
+type SlotSources struct comparable=false
+  Current []Asset embedded=false ""
+  Historical []Asset embedded=false ""
+  Variations []Variation embedded=false ""
+type SourceChecker interface{CheckSource(ctx context.Context, mime string) error}
+type SourcePreparer interface{Prepare(ctx context.Context, src io.Reader, dst io.Writer, recipes []Conversion) (bool, error)}
+type SourceProcessor interface{SupportsSource(mime string) bool}
+func SrcSet(variations []VariationSummary, set string, link func(VariationSummary) (string, error)) (string, error)
+type StorageChecker interface{Check(context.Context) error}
+type Store interface{Delete(context.Context, string) error; Open(context.Context, string) (io.ReadCloser, error); Put(context.Context, string, io.Reader, int64, string) error}
+type Summary struct comparable=false
+  ID AssetID embedded=false "json:\"id\""
+  Filename string embedded=false "json:\"filename\""
+  MIME string embedded=false "json:\"mime\""
+  Size int64 embedded=false "json:\"size\""
+  Visibility Visibility embedded=false "json:\"visibility\""
+  Revision Revision embedded=false "json:\"revision\""
+  CreatedAt time.Time embedded=false "json:\"created_at\""
+  UpdatedAt time.Time embedded=false "json:\"updated_at\""
+  Presentation Presentation embedded=false "json:\"presentation\""
+type Target struct comparable=true
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Asset *Asset embedded=false ""
+  Attachment *Attachment embedded=false ""
+type Translation struct comparable=true
+  Title string embedded=false "json:\"title,omitempty\""
+  Alt string embedded=false "json:\"alt,omitempty\""
+  Caption string embedded=false "json:\"caption,omitempty\""
+  Description string embedded=false "json:\"description,omitempty\""
+type UnusedAsset struct comparable=false
+  Asset Summary embedded=false ""
+  Origin OwnerRef embedded=false ""
+  Slot string embedded=false ""
+type UnusedFilter struct comparable=true
+  Owner OwnerRef embedded=false ""
+  Before time.Time embedded=false ""
+  IncludeLibrary bool embedded=false ""
+  After AssetID embedded=false ""
+  Limit int embedded=false ""
+type UnusedPage struct comparable=false
+  Assets []UnusedAsset embedded=false ""
+  Denied int embedded=false ""
+  Next AssetID embedded=false ""
+const UploadAborted UploadState = "aborted"
+const UploadAction Action = "upload"
+const UploadCompleting UploadState = "completing"
+const UploadFinished UploadState = "finished"
+type UploadID string
+func (UploadID).Valid() bool
+type UploadInput struct comparable=false
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Filename string embedded=false ""
+  Body io.Reader embedded=false ""
+  Presentation Presentation embedded=false ""
+  Deduplicate bool embedded=false ""
+  SkipConversions bool embedded=false ""
+  ExpectedSHA256 string embedded=false ""
+  ExpectedSize int64 embedded=false ""
+type UploadPart struct comparable=true
+  Number int embedded=false ""
+  Key string embedded=false ""
+  Size int64 embedded=false ""
+  SHA256 string embedded=false ""
+const UploadReceiving UploadState = "receiving"
+type UploadResult struct comparable=false
+  Asset Asset embedded=false ""
+  Attachment Attachment embedded=false ""
+type UploadSession struct comparable=false
+  CompletionHash string embedded=false ""
+  CompletionJob JobID embedded=false ""
+  QueuedPlacement string embedded=false ""
+  ResultAttachment AttachmentID embedded=false ""
+  ID UploadID embedded=false ""
+  Actor Actor embedded=false ""
+  Owner OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Disk string embedded=false ""
+  Filename string embedded=false ""
+  Size int64 embedded=false ""
+  PartSize int64 embedded=false ""
+  SHA256 string embedded=false ""
+  Parts []UploadPart embedded=false ""
+  State UploadState embedded=false ""
+  ExpiresAt time.Time embedded=false ""
+  LeaseUntil time.Time embedded=false ""
+  LeaseToken string embedded=false ""
+  Result AssetID embedded=false ""
+type UploadState string
+const UsagesAction Action = "usages"
+type Variation struct comparable=true
+  AssetID AssetID embedded=false ""
+  Label string embedded=false ""
+  Key string embedded=false ""
+  MIME string embedded=false ""
+  SourceRevision Revision embedded=false ""
+  Size int64 embedded=false ""
+  Width int embedded=false ""
+  Height int embedded=false ""
+  Placeholder string embedded=false ""
+type VariationSummary struct comparable=true
+  Label string embedded=false "json:\"label\""
+  SourceRevision Revision embedded=false "json:\"source_revision\""
+  MIME string embedded=false "json:\"mime\""
+  Size int64 embedded=false "json:\"size\""
+  Width int embedded=false "json:\"width\""
+  Height int embedded=false "json:\"height\""
+  Set string embedded=false "json:\"set,omitempty\""
+  Placeholder string embedded=false "json:\"placeholder,omitempty\""
+const ViewAction Action = "view"
+type Visibility string
+const WebP ImageFormat = "webp"
+const WorkerAction Action = "worker"
+type WorkerResult struct comparable=true
+  Job Job embedded=false ""
+  Found bool embedded=false ""
+type WriteTx interface{DeleteAttachment(AttachmentID) error; HasPendingConversion(AssetID, Revision, string) (bool, error); InsertAsset(Asset) error; InsertAttachment(Attachment) error; InsertJob(Job) error; InsertObject(ObjectRecord) error; InsertRevision(Asset) error; InsertUploadSession(UploadSession) error; InsertVariation(Variation) error; SaveAsset(Asset) error; SaveAttachment(Attachment) error; SaveJob(Job) error; SaveObject(ObjectRecord) error; SaveUploadSession(UploadSession) error; Tombstone(AssetID) error; ReadTx}
+package github.com/nicolasvlachos/nvl-media/media/database/memory memory
+func New() *Repository
+type Repository struct comparable=true
+func (*Repository).Read(ctx context.Context, fn func(github.com/nicolasvlachos/nvl-media/media.ReadTx) error) error
+func (*Repository).Update(ctx context.Context, fn func(github.com/nicolasvlachos/nvl-media/media.WriteTx) error) error
+func (*Repository).UpdateWithEvents(ctx context.Context, fn func(context.Context, github.com/nicolasvlachos/nvl-media/media.WriteTx) error) error
+package github.com/nicolasvlachos/nvl-media/media/database/postgres postgres
+func InTransaction(ctx context.Context, tx Transaction, fn func(github.com/nicolasvlachos/nvl-media/media.WriteTx) error) error
+type Migration struct comparable=true
+  Name string embedded=false ""
+func (Migration).Apply(ctx context.Context, tx migrationTx) error
+func Migrations() []Migration
+func New(db *database/sql.DB) *Repository
+func NewWithWriterLimit(db *database/sql.DB, limit int) (*Repository, error)
+type Repository struct comparable=true
+func (*Repository).Admit(ctx context.Context, fn func() error) error
+func (*Repository).Migrate(ctx context.Context) error
+func (*Repository).Read(ctx context.Context, fn func(github.com/nicolasvlachos/nvl-media/media.ReadTx) error) error
+func (*Repository).Update(ctx context.Context, fn func(github.com/nicolasvlachos/nvl-media/media.WriteTx) error) error
+func (*Repository).UpdateWithEvents(ctx context.Context, fn func(context.Context, github.com/nicolasvlachos/nvl-media/media.WriteTx) error) error
+var Schema string
+type Transaction interface{ExecContext(context.Context, string, ...any) (database/sql.Result, error); QueryContext(context.Context, string, ...any) (*database/sql.Rows, error); QueryRowContext(context.Context, string, ...any) *database/sql.Row}
+func TxFrom(ctx context.Context) (Transaction, bool)
+var UpgradeConfirmedWrites string
+var UpgradeDeadlines string
+var UpgradeJournalPrecision string
+var UpgradePins string
+var UpgradePlaceholders string
+package github.com/nicolasvlachos/nvl-media/media/fetch fetch
+type Client struct comparable=false
+func (*Client).Fetch(ctx context.Context, raw string) (github.com/nicolasvlachos/nvl-media/media.RemoteFile, error)
+func New(o Options) (*Client, error)
+type Options struct comparable=false
+  Timeout time.Duration embedded=false ""
+  Hosts []string embedded=false ""
+  AllowHTTP bool embedded=false ""
+  AllowAddress func(net/netip.AddrPort) bool embedded=false ""
+func Public(ip net/netip.Addr) bool
+package github.com/nicolasvlachos/nvl-media/media/httpmedia httpmedia
+type APIEndpoint struct comparable=true
+  Method string embedded=false "json:\"method\""
+  Path string embedded=false "json:\"path\""
+  Mutates bool embedded=false "json:\"mutates\""
+func APIEndpoints() []APIEndpoint
+type APIOptions struct comparable=false
+  Service *github.com/nicolasvlachos/nvl-media/media.Service embedded=false ""
+  Actor ActorResolver embedded=false ""
+  Mutation MutationGuard embedded=false ""
+  Signer *github.com/nicolasvlachos/nvl-media/media.LinkSigner embedded=false ""
+  MaxJSONBytes int64 embedded=false ""
+  MaxUploadBytes int64 embedded=false ""
+  MaxFormOverheadBytes int64 embedded=false ""
+  FormTempDir string embedded=false ""
+func (APIOptions).RequestLimits() (body int64, multipart int64, err error)
+func ActorFromContext(ctx context.Context) (github.com/nicolasvlachos/nvl-media/media.Actor, bool)
+type ActorResolver func(*net/http.Request) (github.com/nicolasvlachos/nvl-media/media.Actor, error)
+func Authenticate(resolve ActorResolver) func(net/http.Handler) net/http.Handler
+func ClientEndpoints() []APIEndpoint
+type ClientOptions struct comparable=false
+  DownloadPath string embedded=false ""
+  Origins func(context.Context, github.com/nicolasvlachos/nvl-media/media.Actor) ([]github.com/nicolasvlachos/nvl-media/media.OwnerRef, error) embedded=false ""
+  ProxyBodyBytes int64 embedded=false ""
+  ScannerBytes int64 embedded=false ""
+func (ClientOptions).Validate() error
+func ContextActor(r *net/http.Request) (github.com/nicolasvlachos/nvl-media/media.Actor, error)
+func Handler(o Options) net/http.Handler
+type MutationGuard func(*net/http.Request) error
+func NewAPI(o APIOptions) (net/http.Handler, error)
+func NewClientAPI(o APIOptions, c ClientOptions) (net/http.Handler, error)
+type Options struct comparable=false
+  Service *github.com/nicolasvlachos/nvl-media/media.Service embedded=false ""
+  Signer *github.com/nicolasvlachos/nvl-media/media.LinkSigner embedded=false ""
+  Actor ActorResolver embedded=false ""
+  PublicOnly bool embedded=false ""
+  InlineImages bool embedded=false ""
+  InlinePDFs bool embedded=false ""
+  OnStreamError func(*net/http.Request, error) embedded=false ""
+func ProtectMutations(guard MutationGuard) func(net/http.Handler) net/http.Handler
+func SecurityHeaders(next net/http.Handler) net/http.Handler
+func Unavailable(w net/http.ResponseWriter, r *net/http.Request)
+package github.com/nicolasvlachos/nvl-media/media/processor processor
+type Extractor interface{Extract(ctx context.Context, src io.Reader, dst io.Writer, maxSide int) error}
+type FFmpeg struct comparable=true
+  Executable string embedded=false ""
+  TempDir string embedded=false ""
+  At time.Duration embedded=false ""
+  Timeout time.Duration embedded=false ""
+func (FFmpeg).Extract(ctx context.Context, src io.Reader, dst io.Writer, maxSide int) error
+type Image struct comparable=true
+  MaxPixels int64 embedded=false ""
+func (Image).Convert(ctx context.Context, src io.Reader, dst io.Writer, c github.com/nicolasvlachos/nvl-media/media.Conversion) (int, int, string, error)
+func (Image).ValidateConversion(c github.com/nicolasvlachos/nvl-media/media.Conversion) error
+func (Image).ValidateInput(mime string) error
+type Magick struct comparable=true
+  Executable string embedded=false ""
+  TempDir string embedded=false ""
+  PolicyDir string embedded=false ""
+  Timeout time.Duration embedded=false ""
+func (Magick).CheckFormat(ctx context.Context, format github.com/nicolasvlachos/nvl-media/media.ImageFormat) error
+func (Magick).CheckSource(ctx context.Context, mime string) error
+func (Magick).Convert(ctx context.Context, src io.Reader, dst io.Writer, c github.com/nicolasvlachos/nvl-media/media.Conversion) (int, int, string, error)
+func (Magick).Prepare(ctx context.Context, src io.Reader, dst io.Writer, recipes []github.com/nicolasvlachos/nvl-media/media.Conversion) (bool, error)
+func (Magick).ValidateInput(mime string) error
+type Poppler struct comparable=true
+  Executable string embedded=false ""
+  TempDir string embedded=false ""
+  Timeout time.Duration embedded=false ""
+func (Poppler).Extract(ctx context.Context, src io.Reader, dst io.Writer, maxSide int) error
+type Previews struct comparable=true
+  Image github.com/nicolasvlachos/nvl-media/media.Processor embedded=false ""
+  Video Extractor embedded=false ""
+  PDF Extractor embedded=false ""
+  TempDir string embedded=false ""
+func (Previews).CheckFormat(ctx context.Context, format github.com/nicolasvlachos/nvl-media/media.ImageFormat) error
+func (Previews).CheckSource(ctx context.Context, mime string) error
+func (Previews).Convert(ctx context.Context, src io.Reader, dst io.Writer, c github.com/nicolasvlachos/nvl-media/media.Conversion) (int, int, string, error)
+func (Previews).Prepare(ctx context.Context, src io.Reader, dst io.Writer, recipes []github.com/nicolasvlachos/nvl-media/media.Conversion) (bool, error)
+func (Previews).SupportsSource(mime string) bool
+func (Previews).ValidateConversion(c github.com/nicolasvlachos/nvl-media/media.Conversion) error
+func (Previews).ValidateInput(mime string) error
+package github.com/nicolasvlachos/nvl-media/media/scanner scanner
+type ClamAV struct comparable=true
+  Network string embedded=false ""
+  Address string embedded=false ""
+  Timeout time.Duration embedded=false ""
+  MaxBytes int64 embedded=false ""
+func (ClamAV).Check(ctx context.Context) error
+func (ClamAV).Scan(ctx context.Context, src io.Reader) error
+var ErrInfected error
+var ErrUnverified error
+package github.com/nicolasvlachos/nvl-media/media/storage storage
+type Local struct comparable=true
+func (*Local).Check(ctx context.Context) error
+func (*Local).Close() error
+func (*Local).Delete(ctx context.Context, key string) error
+func (*Local).Open(ctx context.Context, key string) (io.ReadCloser, error)
+func (*Local).Put(ctx context.Context, key string, src io.Reader, n int64, _ string) error
+type LocalDiskConfig struct comparable=true
+  Directory string embedded=false ""
+  Prefix string embedded=false ""
+  Visibility github.com/nicolasvlachos/nvl-media/media.Visibility embedded=false ""
+  AllowAnonymousRead bool embedded=false ""
+type LocalDisks struct comparable=false
+  Disks map[string]github.com/nicolasvlachos/nvl-media/media.Disk embedded=false ""
+func (*LocalDisks).Close() error
+func NewLocal(dir string) (*Local, error)
+func OpenLocalDisks(config map[string]LocalDiskConfig) (*LocalDisks, error)
+package github.com/nicolasvlachos/nvl-media/media/web mediaweb
+func Manager(o Options) (net/http.Handler, error)
+type Options struct comparable=false
+  APIBase string embedded=false ""
+  Owner github.com/nicolasvlachos/nvl-media/media.OwnerRef embedded=false ""
+  Slot string embedded=false ""
+  Authorize func(*net/http.Request) bool embedded=false ""
+package github.com/nicolasvlachos/nvl-media/adapters/laravel laravelmedia
+func Configure(o Options) *Package
+type DrainJob struct comparable=true
+func (DrainJob).Handle(ctx context.Context) error
+func (DrainJob).JobName() string
+type Factory func(context.Context) (*github.com/nicolasvlachos/nvl-media/media.Service, error)
+func From(ctx context.Context) *github.com/nicolasvlachos/nvl-media/media.Service
+func LaravelActor(alias string) github.com/nicolasvlachos/nvl-media/media/httpmedia.ActorResolver
+func New(service *github.com/nicolasvlachos/nvl-media/media.Service) *Package
+type Options struct comparable=false
+  Service *github.com/nicolasvlachos/nvl-media/media.Service embedded=false ""
+  Factory Factory embedded=false ""
+  Migrations bool embedded=false ""
+  WorkerActor *github.com/nicolasvlachos/nvl-media/media.Actor embedded=false ""
+  ScheduleWorker bool embedded=false ""
+  PruneUnusedAfter time.Duration embedded=false ""
+  PruneRevisionsAfter time.Duration embedded=false ""
+  DownloadRoute string embedded=false ""
+  Actor github.com/nicolasvlachos/nvl-media/media/httpmedia.ActorResolver embedded=false ""
+  Signer *github.com/nicolasvlachos/nvl-media/media.LinkSigner embedded=false ""
+  Signing *SigningOptions embedded=false ""
+  PublicDownloadRoute string embedded=false ""
+  InlineImages bool embedded=false ""
+  InlinePDFs bool embedded=false ""
+  OnStreamError func(*net/http.Request, error) embedded=false ""
+  APIBase string embedded=false ""
+  Mutation github.com/nicolasvlachos/nvl-media/media/httpmedia.MutationGuard embedded=false ""
+  MaxUploadBytes int64 embedded=false ""
+  MaxFormOverheadBytes int64 embedded=false ""
+  FormTempDir string embedded=false ""
+  MaxJSONBytes int64 embedded=false ""
+  DownloadMiddleware []go.laravel.com/web.Middleware embedded=false ""
+  PublicMiddleware []go.laravel.com/web.Middleware embedded=false ""
+  APIMiddleware []go.laravel.com/web.Middleware embedded=false ""
+type Package struct comparable=false
+func (*Package).Register(app *go.laravel.com.Registrar) error
+func (*Package).WithClientAPI(c github.com/nicolasvlachos/nvl-media/media/httpmedia.ClientOptions) *Package
+func PostgreSQL(c github.com/nicolasvlachos/nvl-media/media.Config) Factory
+func PostgreSQLWithWriterLimit(c github.com/nicolasvlachos/nvl-media/media.Config, limit int) Factory
+func Resolve(ctx context.Context) (*github.com/nicolasvlachos/nvl-media/media.Service, error)
+func ResolveSigner(ctx context.Context) (*github.com/nicolasvlachos/nvl-media/media.LinkSigner, error)
+type SigningOptions struct comparable=false
+  Secret []byte embedded=false ""
+  Endpoint string embedded=false ""
+  MaximumTTL time.Duration embedded=false ""
+package github.com/nicolasvlachos/nvl-media/adapters/s3 s3store
+type Client interface{DeleteObject(context.Context, *github.com/aws/aws-sdk-go-v2/service/s3.DeleteObjectInput, ...func(*github.com/aws/aws-sdk-go-v2/service/s3.Options)) (*github.com/aws/aws-sdk-go-v2/service/s3.DeleteObjectOutput, error); GetObject(context.Context, *github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput, ...func(*github.com/aws/aws-sdk-go-v2/service/s3.Options)) (*github.com/aws/aws-sdk-go-v2/service/s3.GetObjectOutput, error); PutObject(context.Context, *github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput, ...func(*github.com/aws/aws-sdk-go-v2/service/s3.Options)) (*github.com/aws/aws-sdk-go-v2/service/s3.PutObjectOutput, error)}
+func New(client Client, bucket string) (*Store, error)
+type PresignClient interface{PresignGetObject(context.Context, *github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput, ...func(*github.com/aws/aws-sdk-go-v2/service/s3.PresignOptions)) (*github.com/aws/aws-sdk-go-v2/aws/signer/v4.PresignedHTTPRequest, error)}
+type Store struct comparable=true
+func (*Store).Check(ctx context.Context) error
+func (*Store).Delete(ctx context.Context, key string) error
+func (*Store).Open(ctx context.Context, key string) (io.ReadCloser, error)
+func (*Store).PresignGet(ctx context.Context, key string, ttl time.Duration) (string, error)
+func (*Store).Put(ctx context.Context, key string, body io.Reader, size int64, mime string) error
+migration 2026_12_18_000000_create_nvl_go_media_tables
+migration 2026_12_20_000000_nvl_media_pin_snapshots
+migration 2026_12_20_000001_nvl_media_confirmed_writes
+migration 2026_12_20_000002_nvl_media_deadlines
+migration 2026_12_20_000003_nvl_media_journal_precision
+migration 2026_12_20_000004_nvl_media_journal_constraints
+migration 2026_12_22_000000_nvl_media_placeholders
+sha256 media/database/postgres/migrations/0001_tables.sql 55fa20e094c7061b4b7ddfffc581e7aafa7dcfd0e34b161b5a2966732a96f836
+sha256 media/database/postgres/migrations/0002_pin_snapshots.sql 87106b7d280851c054debb29c2cae9421135f9aadeb2e215241799f785298518
+sha256 media/database/postgres/migrations/0003_confirmed_writes.sql 04814218c4e16010d32b64d7783a6f1f9e67272908e531f2a50416fb8e531fe8
+sha256 media/database/postgres/migrations/0004_deadlines.sql 6c64bc76be10071ed72142577ee843cf0a2ade8b833e8fa4690d13b0b73edd4b
+sha256 media/database/postgres/migrations/0005_journal_precision.sql c262e9f0b46b9affa8e9ff4589e89a120c1625162cb1b99b578be87d9ff0c4ed
+sha256 media/database/postgres/migrations/0007_placeholders.sql 02d252f565ad33dac9dd3e98cdbbcfdb4fdedf54c23aa4f4dd40d76f306caec6
+sha256 docs/http-api.json fb6655a8732abaaf9a7d7364cb1650a2b42bb0bca27be18f7abcbce6e6ff8b23
+sha256 docs/openapi.json c2ad76b29036c82fe59201ec2ca990a7ae43929eccf23a4bead0e7cadc0ed328
+sha256 docs/laravel-openapi.json ce0f46a7a79dd102910f435a504216bdd9cc976a7f578b95e65df991e15d22f0
+sha256 docs/client-openapi.json 69fbaf4d9b8570897c5d33f46bbd1c0e13010c93ffd90948f7b53bf895d17890

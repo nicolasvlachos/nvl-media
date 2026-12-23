@@ -1,0 +1,832 @@
+case,operation
+migrate,
+idempotent-migrate,
+doctor,
+identity,
+no-actor,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+secure-http-only,
+login,
+slot,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+csrf-rejected,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+mutation-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+scanner-rejection,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+digest-mismatch,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-null,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+empty-after-rejection,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+form-attach,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+pin-and-metadata,
+cookie-xsrf,PATCH /assets/{asset}
+patch-null,PATCH /assets/{asset}
+patch-too-long,PATCH /assets/{asset}
+dedup,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+pending-thumbnail,
+single-queued-recipe,
+dispatch,
+queue-async,
+drain-job-completed,
+thumbnail,
+public,
+download,
+head,
+range,
+suffix-range,
+range-unsatisfiable,
+stale-if-range,
+weak-cache,
+stale-precondition,
+source-replace,PUT /assets/{asset}/source
+source-stale,PUT /assets/{asset}/source
+historical-pin,
+unique-asset-follows-pin,
+current-unicode,PATCH /assets/{asset}
+pinned-media,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+in-use,DELETE /assets/{asset}
+signed-link,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+signed-get,
+detach,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+signed-detach,
+public-detach,
+delete-unused,DELETE /assets/{asset}
+tombstoned,GET /assets/{asset}
+standalone-47,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+standalone-81,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+asset-details,GET /assets/{asset}
+attach-0,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+attach-1,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+reorder-duplicate,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+reorder-missing,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+reorder,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+ordered-list,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+sync,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+sync-removed,
+usages,GET /assets/{asset}/usages
+page-1,GET /assets
+page-2,GET /assets
+exact-pagination,
+invalid-limit,GET /assets
+invalid-recipe,POST /assets/{asset}/conversions/{label}
+queue-square,POST /assets/{asset}/conversions/{label}
+queue-wake,
+converted-result,
+sync-none,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+remove-0,DELETE /assets/{asset}
+remove-1,DELETE /assets/{asset}
+begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+incomplete,POST /multipart/{session}/complete
+raw-part-1,PUT /multipart/{session}/parts/{number}
+raw-part-2,PUT /multipart/{session}/parts/{number}
+raw-part-3,PUT /multipart/{session}/parts/{number}
+raw-part-4,PUT /multipart/{session}/parts/{number}
+all-received,GET /multipart/{session}
+invalid-completion,POST /multipart/{session}/complete
+finish,POST /multipart/{session}/complete
+replay,POST /multipart/{session}/complete
+different-replay,POST /multipart/{session}/complete
+private-denied,
+private-bytes,
+raw-2097151,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+raw-2097152,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+raw-2097153,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+raw-3145728,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+raw-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+raw-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+chunked-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-chunked-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+chunked-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-chunked-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+raw-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+chunked-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-chunked-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+form-3m,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+replace-3m,PUT /assets/{asset}/source
+large-part-begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+large-part,PUT /multipart/{session}/parts/{number}
+large-part-abort,DELETE /multipart/{session}
+abort-begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+abort,DELETE /multipart/{session}
+aborted-part,PUT /multipart/{session}/parts/{number}
+no-residual-temp,
+stage-cleanup,
+purge-originals-and-derivatives,
+all-live-confirmed,
+restart-persistent-download,
+restart-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+logout,
+after-logout,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+all-operations,
+op-01-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+op-01-no-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+op-02-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-02-no-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-03-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+op-03-no-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+op-04-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-04-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-04-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-05-unknown-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-05-no-session,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-05-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+op-06-unknown-query,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+op-06-no-session,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+op-06-guard,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+op-07-unknown-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+op-07-no-session,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+op-07-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+op-08-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+op-08-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+op-08-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+op-09-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+op-09-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+op-09-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+op-10-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+op-10-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+op-10-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+op-11-unknown-query,GET /assets
+op-11-no-session,GET /assets
+op-12-unknown-query,GET /assets/{asset}
+op-12-no-session,GET /assets/{asset}
+op-13-unknown-query,PATCH /assets/{asset}
+op-13-no-session,PATCH /assets/{asset}
+op-13-guard,PATCH /assets/{asset}
+op-14-unknown-query,DELETE /assets/{asset}
+op-14-no-session,DELETE /assets/{asset}
+op-14-guard,DELETE /assets/{asset}
+op-15-unknown-query,GET /assets/{asset}/usages
+op-15-no-session,GET /assets/{asset}/usages
+op-16-unknown-query,PUT /assets/{asset}/source
+op-16-no-session,PUT /assets/{asset}/source
+op-16-guard,PUT /assets/{asset}/source
+op-17-unknown-query,POST /assets/{asset}/conversions/{label}
+op-17-no-session,POST /assets/{asset}/conversions/{label}
+op-17-guard,POST /assets/{asset}/conversions/{label}
+op-18-unknown-query,GET /multipart/{session}
+op-18-no-session,GET /multipart/{session}
+op-19-unknown-query,PUT /multipart/{session}/parts/{number}
+op-19-no-session,PUT /multipart/{session}/parts/{number}
+op-19-guard,PUT /multipart/{session}/parts/{number}
+op-20-unknown-query,POST /multipart/{session}/complete
+op-20-no-session,POST /multipart/{session}/complete
+op-20-guard,POST /multipart/{session}/complete
+op-21-unknown-query,DELETE /multipart/{session}
+op-21-no-session,DELETE /multipart/{session}
+op-21-guard,DELETE /multipart/{session}
+edge-actor-GET-match,
+edge-actor-GET-weak,
+edge-actor-GET-any,
+edge-actor-GET-cached,
+edge-actor-GET-comma,
+edge-actor-GET-both,
+edge-actor-GET-stale,
+edge-actor-GET-order,
+edge-actor-GET-last,
+edge-actor-GET-range,
+edge-actor-GET-suffix,
+edge-actor-GET-weak-range,
+edge-actor-GET-miss-range,
+edge-actor-GET-cached-range,
+edge-actor-HEAD-match,
+edge-actor-HEAD-weak,
+edge-actor-HEAD-any,
+edge-actor-HEAD-cached,
+edge-actor-HEAD-comma,
+edge-actor-HEAD-both,
+edge-actor-HEAD-stale,
+edge-actor-HEAD-order,
+edge-actor-HEAD-last,
+edge-actor-HEAD-range,
+edge-actor-HEAD-suffix,
+edge-actor-HEAD-weak-range,
+edge-actor-HEAD-miss-range,
+edge-actor-HEAD-cached-range,
+edge-public-GET-match,
+edge-public-GET-weak,
+edge-public-GET-any,
+edge-public-GET-cached,
+edge-public-GET-comma,
+edge-public-GET-both,
+edge-public-GET-stale,
+edge-public-GET-order,
+edge-public-GET-last,
+edge-public-GET-range,
+edge-public-GET-suffix,
+edge-public-GET-weak-range,
+edge-public-GET-miss-range,
+edge-public-GET-cached-range,
+edge-public-HEAD-match,
+edge-public-HEAD-weak,
+edge-public-HEAD-any,
+edge-public-HEAD-cached,
+edge-public-HEAD-comma,
+edge-public-HEAD-both,
+edge-public-HEAD-stale,
+edge-public-HEAD-order,
+edge-public-HEAD-last,
+edge-public-HEAD-range,
+edge-public-HEAD-suffix,
+edge-public-HEAD-weak-range,
+edge-public-HEAD-miss-range,
+edge-public-HEAD-cached-range,
+upgrade-legacy-three,
+upgrade-legacy-ledger,
+upgrade-doctor-before,
+upgrade-invalid-fails,
+upgrade-rollback-atomic,
+upgrade-one-upgrade,
+upgrade-four-recorded,
+upgrade-jobs-exact,
+upgrade-sessions-exact,
+upgrade-all-indexes,
+upgrade-payload-preserved,
+upgrade-idempotent-data,
+schema-no-actor,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-slot,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-csrf-rejected,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-mutation-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-scanner-rejection,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-digest-mismatch,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-null,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-empty-after-rejection,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-form-attach,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-cookie-xsrf,PATCH /assets/{asset}
+schema-patch-null,PATCH /assets/{asset}
+schema-patch-too-long,PATCH /assets/{asset}
+schema-dedup,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-source-replace,PUT /assets/{asset}/source
+schema-source-stale,PUT /assets/{asset}/source
+schema-current-unicode,PATCH /assets/{asset}
+schema-pinned-media,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-in-use,DELETE /assets/{asset}
+schema-signed-link,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-detach,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-delete-unused,DELETE /assets/{asset}
+schema-tombstoned,GET /assets/{asset}
+schema-standalone-47,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-standalone-81,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-asset-details,GET /assets/{asset}
+schema-attach-0,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-attach-1,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-reorder-duplicate,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-reorder-missing,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-reorder,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-ordered-list,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-sync,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-usages,GET /assets/{asset}/usages
+schema-page-1,GET /assets
+schema-page-2,GET /assets
+schema-invalid-limit,GET /assets
+schema-invalid-recipe,POST /assets/{asset}/conversions/{label}
+schema-queue-square,POST /assets/{asset}/conversions/{label}
+schema-sync-none,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-remove-0,DELETE /assets/{asset}
+schema-remove-1,DELETE /assets/{asset}
+schema-begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-incomplete,POST /multipart/{session}/complete
+schema-raw-part-1,PUT /multipart/{session}/parts/{number}
+schema-raw-part-2,PUT /multipart/{session}/parts/{number}
+schema-raw-part-3,PUT /multipart/{session}/parts/{number}
+schema-raw-part-4,PUT /multipart/{session}/parts/{number}
+schema-all-received,GET /multipart/{session}
+schema-invalid-completion,POST /multipart/{session}/complete
+schema-finish,POST /multipart/{session}/complete
+schema-replay,POST /multipart/{session}/complete
+schema-different-replay,POST /multipart/{session}/complete
+schema-raw-2097151,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-raw-2097152,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-raw-2097153,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-raw-3145728,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-raw-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-raw-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-chunked-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-chunked-4194303,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-chunked-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-chunked-4194304,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-raw-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-chunked-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-chunked-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-form-3m,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-replace-3m,PUT /assets/{asset}/source
+schema-large-part-begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-large-part,PUT /multipart/{session}/parts/{number}
+schema-large-part-abort,DELETE /multipart/{session}
+schema-abort-begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-abort,DELETE /multipart/{session}
+schema-aborted-part,PUT /multipart/{session}/parts/{number}
+schema-restart-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-after-logout,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-op-01-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-op-01-no-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-op-02-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-02-no-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-03-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-op-03-no-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-op-04-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-04-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-04-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-05-unknown-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-05-no-session,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-05-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-op-06-unknown-query,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-op-06-no-session,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-op-06-guard,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-op-07-unknown-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-op-07-no-session,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-op-07-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-op-08-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-op-08-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-op-08-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-op-09-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-op-09-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-op-09-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-op-10-unknown-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-op-10-no-session,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-op-10-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-op-11-unknown-query,GET /assets
+schema-op-11-no-session,GET /assets
+schema-op-12-unknown-query,GET /assets/{asset}
+schema-op-12-no-session,GET /assets/{asset}
+schema-op-13-unknown-query,PATCH /assets/{asset}
+schema-op-13-no-session,PATCH /assets/{asset}
+schema-op-13-guard,PATCH /assets/{asset}
+schema-op-14-unknown-query,DELETE /assets/{asset}
+schema-op-14-no-session,DELETE /assets/{asset}
+schema-op-14-guard,DELETE /assets/{asset}
+schema-op-15-unknown-query,GET /assets/{asset}/usages
+schema-op-15-no-session,GET /assets/{asset}/usages
+schema-op-16-unknown-query,PUT /assets/{asset}/source
+schema-op-16-no-session,PUT /assets/{asset}/source
+schema-op-16-guard,PUT /assets/{asset}/source
+schema-op-17-unknown-query,POST /assets/{asset}/conversions/{label}
+schema-op-17-no-session,POST /assets/{asset}/conversions/{label}
+schema-op-17-guard,POST /assets/{asset}/conversions/{label}
+schema-op-18-unknown-query,GET /multipart/{session}
+schema-op-18-no-session,GET /multipart/{session}
+schema-op-19-unknown-query,PUT /multipart/{session}/parts/{number}
+schema-op-19-no-session,PUT /multipart/{session}/parts/{number}
+schema-op-19-guard,PUT /multipart/{session}/parts/{number}
+schema-op-20-unknown-query,POST /multipart/{session}/complete
+schema-op-20-no-session,POST /multipart/{session}/complete
+schema-op-20-guard,POST /multipart/{session}/complete
+schema-op-21-unknown-query,DELETE /multipart/{session}
+schema-op-21-no-session,DELETE /multipart/{session}
+schema-op-21-guard,DELETE /multipart/{session}
+upgrade-page-zero-pad,GET /assets
+upgrade-page-max,GET /assets
+upgrade-page-over,GET /assets
+upgrade-page-negative,GET /assets
+upgrade-page-empty,GET /assets
+upgrade-page-duplicate,GET /assets
+upgrade-page-bad-cursor,GET /assets
+upgrade-page-tail,GET /assets
+upgrade-page-first,GET /assets
+upgrade-page-extra,GET /assets
+upgrade-actor-GET-zero,
+upgrade-actor-GET-last,
+upgrade-actor-GET-suffix-whole,
+upgrade-actor-GET-start-length,
+upgrade-actor-GET-satisfiable,
+upgrade-actor-GET-cached,
+upgrade-actor-GET-different,
+upgrade-actor-GET-changed,
+upgrade-actor-GET-unsat-if-range,
+upgrade-actor-HEAD-zero,
+upgrade-actor-HEAD-last,
+upgrade-actor-HEAD-suffix-whole,
+upgrade-actor-HEAD-start-length,
+upgrade-actor-HEAD-satisfiable,
+upgrade-actor-HEAD-cached,
+upgrade-actor-HEAD-different,
+upgrade-actor-HEAD-changed,
+upgrade-actor-HEAD-unsat-if-range,
+upgrade-public-GET-zero,
+upgrade-public-GET-last,
+upgrade-public-GET-suffix-whole,
+upgrade-public-GET-start-length,
+upgrade-public-GET-satisfiable,
+upgrade-public-GET-cached,
+upgrade-public-GET-different,
+upgrade-public-GET-changed,
+upgrade-public-GET-unsat-if-range,
+upgrade-public-HEAD-zero,
+upgrade-public-HEAD-last,
+upgrade-public-HEAD-suffix-whole,
+upgrade-public-HEAD-start-length,
+upgrade-public-HEAD-satisfiable,
+upgrade-public-HEAD-cached,
+upgrade-public-HEAD-different,
+upgrade-public-HEAD-changed,
+upgrade-public-HEAD-unsat-if-range,
+precision-doctor-before,
+precision-one-upgrade,
+precision-ledger,
+precision-preserve-journal,
+precision-indexes,
+indexes-nullable-old,
+indexes-nullable-safe,
+indexes-nullable-retry-ledger,
+indexes-nullable-retry-data,
+indexes-quoted-old,
+indexes-quoted-migrate,
+indexes-quoted-retry-ledger,
+indexes-quoted-retry-data,
+indexes-index-old,
+indexes-collision-blocked,
+indexes-collision-rollback,
+indexes-index-retry-ledger,
+indexes-index-retry-data,
+indexes-normal-old,
+indexes-normal-migrate,
+indexes-normal-retry-ledger,
+indexes-normal-retry-data,
+schema-strict-op-01-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+strict-op-01-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-strict-op-02-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-02-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-03-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+strict-op-03-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-strict-op-04-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-04-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-04-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-04-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-04-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-04-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-05-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-05-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-05-csrf,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-05-csrf,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-05-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+strict-op-05-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-strict-op-06-query,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+strict-op-06-query,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-strict-op-06-csrf,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+strict-op-06-csrf,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-strict-op-06-guard,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+strict-op-06-guard,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-strict-op-07-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+strict-op-07-query,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-strict-op-07-csrf,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+strict-op-07-csrf,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-strict-op-07-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+strict-op-07-guard,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-strict-op-08-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+strict-op-08-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-strict-op-08-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+strict-op-08-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-strict-op-08-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+strict-op-08-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-strict-op-09-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+strict-op-09-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-strict-op-09-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+strict-op-09-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-strict-op-09-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+strict-op-09-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-strict-op-10-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+strict-op-10-query,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-strict-op-10-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+strict-op-10-csrf,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-strict-op-10-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+strict-op-10-guard,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-strict-op-11-query,GET /assets
+strict-op-11-query,GET /assets
+schema-strict-op-12-query,GET /assets/{asset}
+strict-op-12-query,GET /assets/{asset}
+schema-strict-op-13-query,PATCH /assets/{asset}
+strict-op-13-query,PATCH /assets/{asset}
+schema-strict-op-13-csrf,PATCH /assets/{asset}
+strict-op-13-csrf,PATCH /assets/{asset}
+schema-strict-op-13-guard,PATCH /assets/{asset}
+strict-op-13-guard,PATCH /assets/{asset}
+schema-strict-op-14-query,DELETE /assets/{asset}
+strict-op-14-query,DELETE /assets/{asset}
+schema-strict-op-14-csrf,DELETE /assets/{asset}
+strict-op-14-csrf,DELETE /assets/{asset}
+schema-strict-op-14-guard,DELETE /assets/{asset}
+strict-op-14-guard,DELETE /assets/{asset}
+schema-strict-op-15-query,GET /assets/{asset}/usages
+strict-op-15-query,GET /assets/{asset}/usages
+schema-strict-op-16-query,PUT /assets/{asset}/source
+strict-op-16-query,PUT /assets/{asset}/source
+schema-strict-op-16-csrf,PUT /assets/{asset}/source
+strict-op-16-csrf,PUT /assets/{asset}/source
+schema-strict-op-16-guard,PUT /assets/{asset}/source
+strict-op-16-guard,PUT /assets/{asset}/source
+schema-strict-op-17-query,POST /assets/{asset}/conversions/{label}
+strict-op-17-query,POST /assets/{asset}/conversions/{label}
+schema-strict-op-17-csrf,POST /assets/{asset}/conversions/{label}
+strict-op-17-csrf,POST /assets/{asset}/conversions/{label}
+schema-strict-op-17-guard,POST /assets/{asset}/conversions/{label}
+strict-op-17-guard,POST /assets/{asset}/conversions/{label}
+schema-strict-op-18-query,GET /multipart/{session}
+strict-op-18-query,GET /multipart/{session}
+schema-strict-op-19-query,PUT /multipart/{session}/parts/{number}
+strict-op-19-query,PUT /multipart/{session}/parts/{number}
+schema-strict-op-19-csrf,PUT /multipart/{session}/parts/{number}
+strict-op-19-csrf,PUT /multipart/{session}/parts/{number}
+schema-strict-op-19-guard,PUT /multipart/{session}/parts/{number}
+strict-op-19-guard,PUT /multipart/{session}/parts/{number}
+schema-strict-op-20-query,POST /multipart/{session}/complete
+strict-op-20-query,POST /multipart/{session}/complete
+schema-strict-op-20-csrf,POST /multipart/{session}/complete
+strict-op-20-csrf,POST /multipart/{session}/complete
+schema-strict-op-20-guard,POST /multipart/{session}/complete
+strict-op-20-guard,POST /multipart/{session}/complete
+schema-strict-op-21-query,DELETE /multipart/{session}
+strict-op-21-query,DELETE /multipart/{session}
+schema-strict-op-21-csrf,DELETE /multipart/{session}
+strict-op-21-csrf,DELETE /multipart/{session}
+schema-strict-op-21-guard,DELETE /multipart/{session}
+strict-op-21-guard,DELETE /multipart/{session}
+exact-range-actor-GET-case,
+exact-range-actor-GET-caps,
+exact-range-actor-GET-other,
+exact-range-actor-GET-unknown,
+exact-range-actor-GET-zero,
+exact-range-actor-GET-zero-pad,
+exact-range-actor-GET-policy,
+exact-range-actor-GET-whole-suffix,
+exact-range-actor-GET-clamp,
+exact-range-actor-GET-zero-start,
+exact-range-actor-GET-one-padded,
+exact-range-actor-GET-stale,
+exact-range-actor-GET-conditional,
+exact-range-actor-GET-strong,
+exact-range-actor-GET-no-date,
+exact-range-actor-HEAD-case,
+exact-range-actor-HEAD-caps,
+exact-range-actor-HEAD-other,
+exact-range-actor-HEAD-unknown,
+exact-range-actor-HEAD-zero,
+exact-range-actor-HEAD-zero-pad,
+exact-range-actor-HEAD-policy,
+exact-range-actor-HEAD-whole-suffix,
+exact-range-actor-HEAD-clamp,
+exact-range-actor-HEAD-zero-start,
+exact-range-actor-HEAD-one-padded,
+exact-range-actor-HEAD-stale,
+exact-range-actor-HEAD-conditional,
+exact-range-actor-HEAD-strong,
+exact-range-actor-HEAD-no-date,
+exact-range-public-GET-case,
+exact-range-public-GET-caps,
+exact-range-public-GET-other,
+exact-range-public-GET-unknown,
+exact-range-public-GET-zero,
+exact-range-public-GET-zero-pad,
+exact-range-public-GET-policy,
+exact-range-public-GET-whole-suffix,
+exact-range-public-GET-clamp,
+exact-range-public-GET-zero-start,
+exact-range-public-GET-one-padded,
+exact-range-public-GET-stale,
+exact-range-public-GET-conditional,
+exact-range-public-GET-strong,
+exact-range-public-GET-no-date,
+exact-range-public-HEAD-case,
+exact-range-public-HEAD-caps,
+exact-range-public-HEAD-other,
+exact-range-public-HEAD-unknown,
+exact-range-public-HEAD-zero,
+exact-range-public-HEAD-zero-pad,
+exact-range-public-HEAD-policy,
+exact-range-public-HEAD-whole-suffix,
+exact-range-public-HEAD-clamp,
+exact-range-public-HEAD-zero-start,
+exact-range-public-HEAD-one-padded,
+exact-range-public-HEAD-stale,
+exact-range-public-HEAD-conditional,
+exact-range-public-HEAD-strong,
+exact-range-public-HEAD-no-date,
+exact-range-signed-GET-case,
+exact-range-signed-GET-caps,
+exact-range-signed-GET-other,
+exact-range-signed-GET-unknown,
+exact-range-signed-GET-zero,
+exact-range-signed-GET-zero-pad,
+exact-range-signed-GET-policy,
+exact-range-signed-GET-whole-suffix,
+exact-range-signed-GET-clamp,
+exact-range-signed-GET-zero-start,
+exact-range-signed-GET-one-padded,
+exact-range-signed-GET-stale,
+exact-range-signed-GET-conditional,
+exact-range-signed-GET-strong,
+exact-range-signed-GET-no-date,
+exact-range-signed-HEAD-case,
+exact-range-signed-HEAD-caps,
+exact-range-signed-HEAD-other,
+exact-range-signed-HEAD-unknown,
+exact-range-signed-HEAD-zero,
+exact-range-signed-HEAD-zero-pad,
+exact-range-signed-HEAD-policy,
+exact-range-signed-HEAD-whole-suffix,
+exact-range-signed-HEAD-clamp,
+exact-range-signed-HEAD-zero-start,
+exact-range-signed-HEAD-one-padded,
+exact-range-signed-HEAD-stale,
+exact-range-signed-HEAD-conditional,
+exact-range-signed-HEAD-strong,
+exact-range-signed-HEAD-no-date,
+constraints-doctor-drift,
+constraints-unsafe-default,
+constraints-failed-ledger,
+constraints-doctor-nullable,
+constraints-one-upgrade,
+constraints-ledger,
+constraints-repaired-deadline,
+schema-concurrent-describeSlot-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+concurrent-describeSlot-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-concurrent-describeSlot-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+concurrent-describeSlot-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-concurrent-describeSlot-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+concurrent-describeSlot-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-concurrent-describeSlot-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+concurrent-describeSlot-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-concurrent-describeSlot-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+concurrent-describeSlot-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}
+schema-concurrent-listAttachments-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-listAttachments-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-listAttachments-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-listAttachments-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-listAttachments-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-listAttachments-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-listAttachments-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-listAttachments-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-listAttachments-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-listAttachments-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-listPlacedMedia-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+concurrent-listPlacedMedia-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-concurrent-listPlacedMedia-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+concurrent-listPlacedMedia-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-concurrent-listPlacedMedia-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+concurrent-listPlacedMedia-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-concurrent-listPlacedMedia-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+concurrent-listPlacedMedia-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-concurrent-listPlacedMedia-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+concurrent-listPlacedMedia-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media
+schema-concurrent-attach-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-attach-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-attach-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-attach-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-attach-409,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-attach-409,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-attach-413,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-attach-413,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-attach-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-attach-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-sync-404,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-sync-404,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-sync-405,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-sync-405,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-sync-409,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-sync-409,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-sync-413,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-sync-413,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-sync-503,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+concurrent-sync-503,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments
+schema-concurrent-detach-404,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+concurrent-detach-404,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-concurrent-detach-405,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+concurrent-detach-405,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-concurrent-detach-409,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+concurrent-detach-409,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-concurrent-detach-413,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+concurrent-detach-413,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-concurrent-detach-503,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+concurrent-detach-503,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}
+schema-concurrent-reorder-404,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+concurrent-reorder-404,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-concurrent-reorder-405,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+concurrent-reorder-405,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-concurrent-reorder-413,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+concurrent-reorder-413,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-concurrent-reorder-503,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+concurrent-reorder-503,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order
+schema-concurrent-upload-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+concurrent-upload-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-concurrent-upload-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+concurrent-upload-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-concurrent-upload-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+concurrent-upload-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads
+schema-concurrent-issueLink-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+concurrent-issueLink-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-concurrent-issueLink-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+concurrent-issueLink-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-concurrent-issueLink-409,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+concurrent-issueLink-409,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-concurrent-issueLink-413,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+concurrent-issueLink-413,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-concurrent-issueLink-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+concurrent-issueLink-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links
+schema-concurrent-beginMultipart-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+concurrent-beginMultipart-404,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-concurrent-beginMultipart-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+concurrent-beginMultipart-405,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-concurrent-beginMultipart-409,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+concurrent-beginMultipart-409,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-concurrent-beginMultipart-413,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+concurrent-beginMultipart-413,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-concurrent-beginMultipart-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+concurrent-beginMultipart-503,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart
+schema-concurrent-catalog-403,GET /assets
+concurrent-catalog-403,GET /assets
+schema-concurrent-catalog-404,GET /assets
+concurrent-catalog-404,GET /assets
+schema-concurrent-catalog-409,GET /assets
+concurrent-catalog-409,GET /assets
+schema-concurrent-catalog-413,GET /assets
+concurrent-catalog-413,GET /assets
+schema-concurrent-catalog-503,GET /assets
+concurrent-catalog-503,GET /assets
+schema-concurrent-readAsset-403,GET /assets/{asset}
+concurrent-readAsset-403,GET /assets/{asset}
+schema-concurrent-readAsset-409,GET /assets/{asset}
+concurrent-readAsset-409,GET /assets/{asset}
+schema-concurrent-readAsset-413,GET /assets/{asset}
+concurrent-readAsset-413,GET /assets/{asset}
+schema-concurrent-readAsset-503,GET /assets/{asset}
+concurrent-readAsset-503,GET /assets/{asset}
+schema-concurrent-updateMetadata-404,PATCH /assets/{asset}
+concurrent-updateMetadata-404,PATCH /assets/{asset}
+schema-concurrent-updateMetadata-405,PATCH /assets/{asset}
+concurrent-updateMetadata-405,PATCH /assets/{asset}
+schema-concurrent-updateMetadata-409,PATCH /assets/{asset}
+concurrent-updateMetadata-409,PATCH /assets/{asset}
+schema-concurrent-updateMetadata-503,PATCH /assets/{asset}
+concurrent-updateMetadata-503,PATCH /assets/{asset}
+schema-concurrent-deleteUnused-404,DELETE /assets/{asset}
+concurrent-deleteUnused-404,DELETE /assets/{asset}
+schema-concurrent-deleteUnused-405,DELETE /assets/{asset}
+concurrent-deleteUnused-405,DELETE /assets/{asset}
+schema-concurrent-deleteUnused-413,DELETE /assets/{asset}
+concurrent-deleteUnused-413,DELETE /assets/{asset}
+schema-concurrent-deleteUnused-503,DELETE /assets/{asset}
+concurrent-deleteUnused-503,DELETE /assets/{asset}
+schema-concurrent-usages-403,GET /assets/{asset}/usages
+concurrent-usages-403,GET /assets/{asset}/usages
+schema-concurrent-usages-404,GET /assets/{asset}/usages
+concurrent-usages-404,GET /assets/{asset}/usages
+schema-concurrent-usages-409,GET /assets/{asset}/usages
+concurrent-usages-409,GET /assets/{asset}/usages
+schema-concurrent-usages-413,GET /assets/{asset}/usages
+concurrent-usages-413,GET /assets/{asset}/usages
+schema-concurrent-usages-503,GET /assets/{asset}/usages
+concurrent-usages-503,GET /assets/{asset}/usages
+schema-concurrent-replaceSource-404,PUT /assets/{asset}/source
+concurrent-replaceSource-404,PUT /assets/{asset}/source
+schema-concurrent-replaceSource-405,PUT /assets/{asset}/source
+concurrent-replaceSource-405,PUT /assets/{asset}/source
+schema-concurrent-replaceSource-413,PUT /assets/{asset}/source
+concurrent-replaceSource-413,PUT /assets/{asset}/source
+schema-concurrent-replaceSource-503,PUT /assets/{asset}/source
+concurrent-replaceSource-503,PUT /assets/{asset}/source
+schema-concurrent-queueConversion-404,POST /assets/{asset}/conversions/{label}
+concurrent-queueConversion-404,POST /assets/{asset}/conversions/{label}
+schema-concurrent-queueConversion-405,POST /assets/{asset}/conversions/{label}
+concurrent-queueConversion-405,POST /assets/{asset}/conversions/{label}
+schema-concurrent-queueConversion-409,POST /assets/{asset}/conversions/{label}
+concurrent-queueConversion-409,POST /assets/{asset}/conversions/{label}
+schema-concurrent-queueConversion-413,POST /assets/{asset}/conversions/{label}
+concurrent-queueConversion-413,POST /assets/{asset}/conversions/{label}
+schema-concurrent-queueConversion-503,POST /assets/{asset}/conversions/{label}
+concurrent-queueConversion-503,POST /assets/{asset}/conversions/{label}
+schema-concurrent-multipartStatus-403,GET /multipart/{session}
+concurrent-multipartStatus-403,GET /multipart/{session}
+schema-concurrent-multipartStatus-404,GET /multipart/{session}
+concurrent-multipartStatus-404,GET /multipart/{session}
+schema-concurrent-multipartStatus-409,GET /multipart/{session}
+concurrent-multipartStatus-409,GET /multipart/{session}
+schema-concurrent-multipartStatus-413,GET /multipart/{session}
+concurrent-multipartStatus-413,GET /multipart/{session}
+schema-concurrent-multipartStatus-503,GET /multipart/{session}
+concurrent-multipartStatus-503,GET /multipart/{session}
+schema-concurrent-putPart-404,PUT /multipart/{session}/parts/{number}
+concurrent-putPart-404,PUT /multipart/{session}/parts/{number}
+schema-concurrent-putPart-405,PUT /multipart/{session}/parts/{number}
+concurrent-putPart-405,PUT /multipart/{session}/parts/{number}
+schema-concurrent-putPart-413,PUT /multipart/{session}/parts/{number}
+concurrent-putPart-413,PUT /multipart/{session}/parts/{number}
+schema-concurrent-putPart-503,PUT /multipart/{session}/parts/{number}
+concurrent-putPart-503,PUT /multipart/{session}/parts/{number}
+schema-concurrent-completeMultipart-404,POST /multipart/{session}/complete
+concurrent-completeMultipart-404,POST /multipart/{session}/complete
+schema-concurrent-completeMultipart-405,POST /multipart/{session}/complete
+concurrent-completeMultipart-405,POST /multipart/{session}/complete
+schema-concurrent-completeMultipart-413,POST /multipart/{session}/complete
+concurrent-completeMultipart-413,POST /multipart/{session}/complete
+schema-concurrent-completeMultipart-503,POST /multipart/{session}/complete
+concurrent-completeMultipart-503,POST /multipart/{session}/complete
+schema-concurrent-abortMultipart-404,DELETE /multipart/{session}
+concurrent-abortMultipart-404,DELETE /multipart/{session}
+schema-concurrent-abortMultipart-405,DELETE /multipart/{session}
+concurrent-abortMultipart-405,DELETE /multipart/{session}
+schema-concurrent-abortMultipart-409,DELETE /multipart/{session}
+concurrent-abortMultipart-409,DELETE /multipart/{session}
+schema-concurrent-abortMultipart-413,DELETE /multipart/{session}
+concurrent-abortMultipart-413,DELETE /multipart/{session}
+schema-concurrent-abortMultipart-503,DELETE /multipart/{session}
+concurrent-abortMultipart-503,DELETE /multipart/{session}

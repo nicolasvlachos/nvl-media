@@ -1,0 +1,3 @@
+* text=auto eol=lf
+docs/*.json linguist-generated
+docs/compatibility.txt linguist-generated

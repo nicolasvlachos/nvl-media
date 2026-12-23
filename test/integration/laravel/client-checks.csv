@@ -1,0 +1,91 @@
+case,operation
+client/schema-anonymous-slot,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/anonymous-slot,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-anonymous-limits,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/anonymous-limits,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-anonymous-job,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/anonymous-job,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-anonymous-library,GET /library
+client/anonymous-library,GET /library
+client/schema-limits,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/limits,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/effective,
+client/schema-tenant-override,GET /library
+client/tenant-override,GET /library
+client/schema-duplicate,GET /library
+client/duplicate,GET /library
+client/schema-typed,GET /library
+client/typed,GET /library
+client/field,
+client/schema-first,GET /library
+client/first,GET /library
+client/schema-second,GET /library
+client/second,GET /library
+client/pagination,
+client/schema-unused,GET /library
+client/unused,GET /library
+client/unused-only,
+client/library-origin,
+client/library-original,
+client/schema-wrong-owner,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/wrong-owner,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-invalid,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/invalid,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-queued,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/queued,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/pending,
+client/schema-finished,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/finished,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/ready,
+client/schema-resources,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/resources,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/identity,
+client/original,
+client/schema-library-ready,GET /library
+client/library-ready,GET /library
+client/library-variant,
+client/variant,
+client/searchLibrary-403,GET /library
+client/schema-searchLibrary-403,GET /library
+client/searchLibrary-404,GET /library
+client/schema-searchLibrary-404,GET /library
+client/searchLibrary-409,GET /library
+client/schema-searchLibrary-409,GET /library
+client/searchLibrary-413,GET /library
+client/schema-searchLibrary-413,GET /library
+client/searchLibrary-503,GET /library
+client/schema-searchLibrary-503,GET /library
+client/conversionStatus-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-conversionStatus-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/conversionStatus-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-conversionStatus-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/conversionStatus-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-conversionStatus-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/conversionStatus-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-conversionStatus-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/conversionStatus-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/schema-conversionStatus-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}/conversions/{job}
+client/uploadLimits-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-uploadLimits-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/uploadLimits-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-uploadLimits-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/uploadLimits-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-uploadLimits-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/uploadLimits-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-uploadLimits-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/uploadLimits-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-uploadLimits-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/limits-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/schema-limits-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/limits
+client/listResources-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-listResources-403,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/listResources-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-listResources-404,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/listResources-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-listResources-409,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/listResources-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-listResources-413,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/listResources-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-listResources-503,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/resources-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources
+client/schema-resources-unknown-query,GET /owners/{owner_type}/{owner_id}/slots/{slot}/resources

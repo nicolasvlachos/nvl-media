@@ -1,0 +1,374 @@
+[
+  {
+    "receiver": "LinkSigner",
+    "name": "BoundTo",
+    "signature": "(s *Service) bool",
+    "file": "links.go"
+  },
+  {
+    "receiver": "LinkSigner",
+    "name": "Issue",
+    "signature": "(ctx context.Context, actor Actor, in DownloadRequest, ttl time.Duration) (string, error)",
+    "file": "links.go"
+  },
+  {
+    "receiver": "LinkSigner",
+    "name": "Open",
+    "signature": "(ctx context.Context, grant string) (Download, error)",
+    "file": "links.go"
+  },
+  {
+    "receiver": "OwnerHandle",
+    "name": "Slot",
+    "signature": "(name string) SlotHandle",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "AbortMultipart",
+    "signature": "(ctx context.Context, actor Actor, id UploadID) error",
+    "file": "multipart.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Attach",
+    "signature": "(ctx context.Context, actor Actor, in AttachInput) (Attachment, error)",
+    "file": "attachments.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "BeginMultipart",
+    "signature": "(ctx context.Context, actor Actor, in BeginUpload) (SessionInfo, error)",
+    "file": "multipart.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Catalog",
+    "signature": "(ctx context.Context, actor Actor, after AssetID, limit int) (CatalogPage, error)",
+    "file": "library.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ClearSlot",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string) error",
+    "file": "attachments.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "CompleteMultipart",
+    "signature": "(ctx context.Context, actor Actor, id UploadID, placement *Placement) (UploadResult, error)",
+    "file": "multipart.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Copy",
+    "signature": "(ctx context.Context, actor Actor, source DownloadRequest, destination UploadInput, placement *Placement) (UploadResult, error)",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "DeleteUnused",
+    "signature": "(ctx context.Context, actor Actor, id AssetID) error",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "DescribeSlot",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string) (SlotDescription, error)",
+    "file": "config.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Detach",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string, attachmentID AttachmentID) error",
+    "file": "service.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "DetachOwner",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef) error",
+    "file": "attachments.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "DirectURL",
+    "signature": "(ctx context.Context, actor Actor, in DownloadRequest) (string, error)",
+    "file": "delivery.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Doctor",
+    "signature": "(ctx context.Context, actor Actor) ([]Check, error)",
+    "file": "doctor.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "For",
+    "signature": "(o Owner) OwnerHandle",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Generate",
+    "signature": "(ctx context.Context, actor Actor, id AssetID, label string, expectedRevision Revision) (result Variation, resultErr error)",
+    "file": "conversions.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Import",
+    "signature": "(ctx context.Context, actor Actor, in ImportInput) (UploadResult, error)",
+    "file": "import.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ListSlot",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string) ([]Attachment, error)",
+    "file": "service.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ListSlotMedia",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string) ([]PlacedMedia, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "MultipartStatus",
+    "signature": "(ctx context.Context, actor Actor, id UploadID) (SessionInfo, error)",
+    "file": "multipart.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Open",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string, id AssetID, label string) (io.ReadCloser, string, error)",
+    "file": "delivery.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "OpenDownload",
+    "signature": "(ctx context.Context, actor Actor, in DownloadRequest) (Download, error)",
+    "file": "delivery.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "OpenPublicDownload",
+    "signature": "(ctx context.Context, in DownloadRequest) (Download, error)",
+    "file": "delivery.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ProviderURL",
+    "signature": "(ctx context.Context, actor Actor, in DownloadRequest, ttl time.Duration) (string, error)",
+    "file": "delivery.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "PruneMultipart",
+    "signature": "(ctx context.Context, actor Actor, limit int) (int, error)",
+    "file": "multipart.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "PruneRevisions",
+    "signature": "(ctx context.Context, actor Actor, f RevisionFilter) (PruneReport, error)",
+    "file": "maintenance.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "PruneUnused",
+    "signature": "(ctx context.Context, actor Actor, f UnusedFilter) (PruneReport, error)",
+    "file": "maintenance.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "PurgeDeleted",
+    "signature": "(ctx context.Context, actor Actor, id AssetID) error",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "PutPart",
+    "signature": "(ctx context.Context, actor Actor, id UploadID, number int, digest string, body io.Reader) (SessionInfo, error)",
+    "file": "multipart.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "QueueConversion",
+    "signature": "(ctx context.Context, actor Actor, id AssetID, label string) (Job, error)",
+    "file": "jobs.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "QueueMultipartCompletion",
+    "signature": "(ctx context.Context, actor Actor, id UploadID, placement Placement) (JobID, error)",
+    "file": "upload_queue.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ReadAsset",
+    "signature": "(ctx context.Context, actor Actor, id AssetID) (Summary, error)",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ReadJob",
+    "signature": "(ctx context.Context, actor Actor, id JobID) (JobInfo, error)",
+    "file": "jobs.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "RebuildConversions",
+    "signature": "(ctx context.Context, actor Actor, f RebuildFilter) (RebuildReport, error)",
+    "file": "rebuild.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Reconcile",
+    "signature": "(ctx context.Context, actor Actor, limit int) (result ReconcileReport, resultErr error)",
+    "file": "journal.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Relocate",
+    "signature": "(ctx context.Context, actor Actor, in RelocateInput) (Asset, error)",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Reorder",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string, ids []AttachmentID) error",
+    "file": "attachments.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ReplaceSingle",
+    "signature": "(ctx context.Context, actor Actor, in AttachInput) (Attachment, error)",
+    "file": "attachments.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "ReplaceSource",
+    "signature": "(ctx context.Context, actor Actor, in ReplaceInput) (Asset, error)",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "RetryJob",
+    "signature": "(ctx context.Context, actor Actor, id JobID) (JobInfo, error)",
+    "file": "jobs.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "RunNext",
+    "signature": "(ctx context.Context, actor Actor) (result WorkerResult, resultErr error)",
+    "file": "jobs.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "SearchLibrary",
+    "signature": "(ctx context.Context, actor Actor, origins []OwnerRef, f LibraryFilter) (LibraryPage, error)",
+    "file": "library.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Sync",
+    "signature": "(ctx context.Context, actor Actor, o OwnerRef, slot string, placements []AttachInput) ([]Attachment, error)",
+    "file": "attachments.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "UnusedAssets",
+    "signature": "(ctx context.Context, actor Actor, f UnusedFilter) (UnusedPage, error)",
+    "file": "maintenance.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "UpdateMetadata",
+    "signature": "(ctx context.Context, actor Actor, id AssetID, p MetadataPatch) (Summary, error)",
+    "file": "assets.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Upload",
+    "signature": "(ctx context.Context, actor Actor, in UploadInput) (Asset, error)",
+    "file": "upload.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "UploadAndAttach",
+    "signature": "(ctx context.Context, actor Actor, in UploadInput, placement Placement) (UploadResult, error)",
+    "file": "upload.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "UploadAndReplaceSingle",
+    "signature": "(ctx context.Context, actor Actor, in UploadInput, placement Placement) (UploadResult, error)",
+    "file": "upload.go"
+  },
+  {
+    "receiver": "Service",
+    "name": "Usages",
+    "signature": "(ctx context.Context, actor Actor, id AssetID) ([]Attachment, error)",
+    "file": "service.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Attach",
+    "signature": "(ctx context.Context, a Actor, id AssetID, p Placement) (Attachment, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Conversion",
+    "signature": "(ctx context.Context, a Actor, id AttachmentID, job JobID) (ConversionStatus, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Describe",
+    "signature": "(ctx context.Context, a Actor) (SlotDescription, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Detach",
+    "signature": "(ctx context.Context, a Actor, id AttachmentID) error",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Import",
+    "signature": "(ctx context.Context, a Actor, url string) (UploadResult, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "List",
+    "signature": "(ctx context.Context, a Actor) ([]PlacedMedia, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Open",
+    "signature": "(ctx context.Context, a Actor, id AttachmentID, label string) (Download, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Replace",
+    "signature": "(ctx context.Context, a Actor, filename string, body io.Reader) (UploadResult, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "URL",
+    "signature": "(ctx context.Context, a Actor, label string, link func(context.Context, Actor, DownloadRequest) (string, error)) (string, error)",
+    "file": "owner.go"
+  },
+  {
+    "receiver": "SlotHandle",
+    "name": "Upload",
+    "signature": "(ctx context.Context, a Actor, filename string, body io.Reader) (UploadResult, error)",
+    "file": "owner.go"
+  }
+]

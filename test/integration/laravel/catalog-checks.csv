@@ -1,0 +1,425 @@
+case,operation,expected,expected_r2
+migration-ledger,,,
+migrations-idempotent,,,
+welcome,GET /,200,200
+guest-edition,POST /catalog/editions,403,403
+login,POST /login,200,200
+editor-bad-edition,POST /catalog/editions,400,400
+cover-rules,GET /owners/{owner_type}/{owner_id}/slots/{slot},200,200
+configured-recipes,,,
+empty-shelf,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,200,200
+empty-index,GET /assets,200,200
+checksum-mismatch,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,409,409
+form-mixed-source,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,400,400
+file-over-ceiling,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,413,413
+cover-published,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,201,201
+second-form,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,201,201
+third-detached,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,201,201
+reuse-via-digest,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,201,201
+page-0,GET /assets,200,200
+page-1,GET /assets,200,200
+page-2,GET /assets,200,200
+cursor-no-loss,,,
+bad-page-0,GET /assets,400,400
+bad-page-1,GET /assets,400,400
+bad-page-2,GET /assets,400,400
+bad-page-3,GET /assets,400,400
+title-utf8-511,PATCH /assets/{asset},200,200
+title-utf8-512,PATCH /assets/{asset},200,200
+title-utf8-513,PATCH /assets/{asset},400,400
+title-read,GET /assets/{asset},200,200
+title-unchanged,,,
+alt-utf8-1023,PATCH /assets/{asset},200,200
+alt-utf8-1024,PATCH /assets/{asset},200,200
+alt-utf8-1025,PATCH /assets/{asset},400,400
+alt-read,GET /assets/{asset},200,200
+alt-unchanged,,,
+caption-utf8-4095,PATCH /assets/{asset},200,200
+caption-utf8-4096,PATCH /assets/{asset},200,200
+caption-utf8-4097,PATCH /assets/{asset},400,400
+caption-read,GET /assets/{asset},200,200
+caption-unchanged,,,
+description-utf8-15999,PATCH /assets/{asset},200,200
+description-utf8-16000,PATCH /assets/{asset},200,200
+description-utf8-16001,PATCH /assets/{asset},400,400
+description-read,GET /assets/{asset},200,200
+description-unchanged,,,
+tags-99,PATCH /assets/{asset},200,200
+tags-100,PATCH /assets/{asset},200,200
+tags-101,PATCH /assets/{asset},413,413
+tags-null,PATCH /assets/{asset},200,200
+tags-null-retains,,,
+tags-empty,PATCH /assets/{asset},200,200
+tags-reset,,,
+metadata-99,PATCH /assets/{asset},200,200
+metadata-100,PATCH /assets/{asset},200,200
+metadata-101,PATCH /assets/{asset},413,413
+metadata-null,PATCH /assets/{asset},200,200
+metadata-null-retains,,,
+metadata-empty,PATCH /assets/{asset},200,200
+metadata-reset,,,
+translations-99,PATCH /assets/{asset},200,200
+translations-100,PATCH /assets/{asset},200,200
+translations-101,PATCH /assets/{asset},413,413
+translations-null,PATCH /assets/{asset},200,200
+translations-null-retains,,,
+translations-empty,PATCH /assets/{asset},200,200
+translations-reset,,,
+tags-reject-0,PATCH /assets/{asset},400,400
+tags-reject-1,PATCH /assets/{asset},400,400
+tags-reject-2,PATCH /assets/{asset},400,400
+tags-reject-3,PATCH /assets/{asset},400,400
+historical-presentation,PATCH /assets/{asset},200,200
+add-secondary,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+attach-conflict,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,400,400
+sync-dupe,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,409,409
+sync-too-many,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,413,413
+sync-atomic,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,404,404
+order-before,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+order-before-unchanged,,,
+order-0,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order,409,409
+order-1,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order,400,400
+order-2,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order,204,204
+order-after,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+order-after-unchanged,,,
+sync-two,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+order-resynced,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+order-resynced-unchanged,,,
+detach-second,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment},204,204
+detach-again,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment},404,404
+in-use,DELETE /assets/{asset},409,409
+tombstone,DELETE /assets/{asset},204,204
+removed-detail,GET /assets/{asset},404,404
+removed-list,GET /assets,200,200
+invalid-ttl_seconds-59,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+invalid-ttl_seconds-86401,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+invalid-part_size-65535,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+invalid-part_size-16777217,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+invalid-size-0,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+invalid-size-4194305,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+ttl-min,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,201,201
+before-abort,PUT /multipart/{session}/parts/{number},200,200
+abort-0,DELETE /multipart/{session},204,204
+abort-1,DELETE /multipart/{session},204,204
+after-abort,PUT /multipart/{session}/parts/{number},409,409
+complete-after-abort,POST /multipart/{session}/complete,409,409
+begin-long,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,201,201
+begin-second,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,201,201
+extra-query-0,DELETE /assets/{asset},400,400
+extra-query-1,DELETE /multipart/{session},400,400
+extra-query-2,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment},400,400
+extra-query-3,GET /assets,400,400
+extra-query-4,GET /assets/{asset},400,400
+extra-query-5,GET /assets/{asset}/usages,400,400
+extra-query-6,GET /multipart/{session},400,400
+extra-query-7,GET /owners/{owner_type}/{owner_id}/slots/{slot},400,400
+extra-query-8,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,400,400
+extra-query-9,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,400,400
+extra-query-10,PATCH /assets/{asset},400,400
+extra-query-11,POST /assets/{asset}/conversions/{label},400,400
+extra-query-12,POST /multipart/{session}/complete,400,400
+extra-query-13,POST /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,400,400
+extra-query-14,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links,400,400
+extra-query-15,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,400,400
+extra-query-16,POST /owners/{owner_type}/{owner_id}/slots/{slot}/uploads,400,400
+extra-query-17,PUT /assets/{asset}/source,400,400
+extra-query-18,PUT /multipart/{session}/parts/{number},400,400
+extra-query-19,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,400,400
+extra-query-20,PUT /owners/{owner_type}/{owner_id}/slots/{slot}/order,400,400
+part-zero,PUT /multipart/{session}/parts/{number},400,400
+part-outside,PUT /multipart/{session}/parts/{number},400,400
+part-truncated,PUT /multipart/{session}/parts/{number},409,409
+part-long,PUT /multipart/{session}/parts/{number},409,409
+part-digest,PUT /multipart/{session}/parts/{number},409,409
+last-first,PUT /multipart/{session}/parts/{number},200,200
+conflicting-retry,PUT /multipart/{session}/parts/{number},409,409
+partial,GET /multipart/{session},200,200
+cannot-complete,POST /multipart/{session}/complete,409,409
+incomplete-transaction,POST /catalog/editions,422,422
+archive-empty,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+no-partial-publish,,,
+overlap-2,PUT /multipart/{session}/parts/{number},200,200
+overlap-1,PUT /multipart/{session}/parts/{number},200,200
+overlap-0,PUT /multipart/{session}/parts/{number},200,200
+both-parts,GET /multipart/{session},200,200
+whole-part,PUT /multipart/{session}/parts/{number},200,200
+publish-edition,POST /catalog/editions,201,201
+pinned,,,
+duplicate-edition,POST /catalog/editions,409,409
+only-first,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+business-rollback,,,
+reservation-reverted,GET /multipart/{session},200,200
+rolled-back-reused,POST /multipart/{session}/complete,200,200
+replay-normalized,POST /multipart/{session}/complete,200,200
+replay-identity,,,
+replay-different,POST /multipart/{session}/complete,409,409
+abort-finished,DELETE /multipart/{session},409,409
+reserved,POST /multipart/{session}/complete,409,409
+usage-two,GET /assets/{asset}/usages,200,200
+restart-session,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,200,200
+reservation-survived,,,
+publication-pending,,,
+publication-dispatch,POST /dispatch,200,200
+publication-waiting,,,
+publication-drained,,,
+published-status,GET /multipart/{session},200,200
+replay-queued,POST /multipart/{session}/complete,200,200
+manuscript-pin,,,
+private-full,GET /media/download,200,200
+private-anonymous,GET /media/public,404,404
+private-short,GET /media/download,206,200
+private-head,HEAD /media/download,200,200
+index-public-only,GET /assets,200,200
+scan-begin,POST /owners/{owner_type}/{owner_id}/slots/{slot}/multipart,201,201
+scan-part-one,PUT /multipart/{session}/parts/{number},200,200
+scan-part-two,PUT /multipart/{session}/parts/{number},200,200
+reject-marker-after-assembly,POST /multipart/{session}/complete,403,403
+no-rejected-attachment,GET /owners/{owner_type}/{owner_id}/slots/{slot}/attachments,200,200
+scan-close,DELETE /multipart/{session},204,204
+unknown-conversion,POST /assets/{asset}/conversions/{label},400,400
+before-generation,GET /media/download,404,404
+rev1-queue-jpeg0,POST /assets/{asset}/conversions/{label},202,202
+rev1-queue-png1,POST /assets/{asset}/conversions/{label},202,202
+rev1-queue-webp2,POST /assets/{asset}/conversions/{label},202,202
+rev1-queue-avif3,POST /assets/{asset}/conversions/{label},202,202
+rev1-queue-png4,POST /assets/{asset}/conversions/{label},202,202
+rev1-distinct-jobs,,,
+rev1-pending,,,
+rev1-dispatch,POST /dispatch,200,200
+rev1-waiting,,,
+rev1-drained,,,
+original-media,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,200,200
+original-history,,,
+original-avif-metadata,,,
+original-avif-read,GET /media/public,200,200
+original-avif-decode,,,
+original-jpeg-metadata,,,
+original-jpeg-read,GET /media/public,200,200
+original-jpeg-decode,,,
+original-png-metadata,,,
+original-png-read,GET /media/public,200,200
+original-png-decode,,,
+original-webp-metadata,,,
+original-webp-read,GET /media/public,200,200
+original-webp-decode,,,
+app-ttl-ceiling,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links,400,400
+zero-ttl,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links,400,400
+one-second,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links,200,200
+expired-link,GET /media/download,404,404
+live-link,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links,200,200
+fixed-link,POST /owners/{owner_type}/{owner_id}/slots/{slot}/links,200,200
+signed-before,GET /media/download,200,200
+source-stale,PUT /assets/{asset}/source,409,409
+source-field-overlap,PUT /assets/{asset}/source,400,400
+source-race-0,PUT /assets/{asset}/source,200|409,200|409
+source-race-1,PUT /assets/{asset}/source,200|409,200|409
+one-source-won,,,
+read-winning-source,GET /assets/{asset},200,200
+revision-once,,,
+signed-dynamic-retired,GET /media/download,404,404
+signed-pin-retained,GET /media/download,200,200
+dynamic-current,GET /media/download,200,200
+pin-still-first,GET /media/download,200,200
+no-old-variation,GET /media/download,404,404
+update-current,PATCH /assets/{asset},200,200
+read-pinned-metadata,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,200,200
+pin-frozen,,,
+rev2-queue-jpeg0,POST /assets/{asset}/conversions/{label},202,202
+rev2-queue-png1,POST /assets/{asset}/conversions/{label},202,202
+rev2-queue-webp2,POST /assets/{asset}/conversions/{label},202,202
+rev2-queue-avif3,POST /assets/{asset}/conversions/{label},202,202
+rev2-distinct-jobs,,,
+rev2-pending,,,
+rev2-dispatch,POST /dispatch,200,200
+rev2-waiting,,,
+rev2-drained,,,
+latest-media,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,200,200
+latest-history,,,
+latest-avif-metadata,,,
+latest-avif-read,GET /media/public,200,200
+latest-avif-decode,,,
+latest-jpeg-metadata,,,
+latest-jpeg-read,GET /media/public,200,200
+latest-jpeg-decode,,,
+latest-png-metadata,,,
+latest-png-read,GET /media/public,200,200
+latest-png-decode,,,
+latest-webp-metadata,,,
+latest-webp-read,GET /media/public,200,200
+latest-webp-decode,,,
+archive-media,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,200,200
+archive-history,,,
+archive-avif-metadata,,,
+archive-avif-read,GET /media/public,200,200
+archive-avif-decode,,,
+archive-jpeg-metadata,,,
+archive-jpeg-read,GET /media/public,200,200
+archive-jpeg-decode,,,
+archive-png-metadata,,,
+archive-png-read,GET /media/public,200,200
+archive-png-decode,,,
+archive-webp-metadata,,,
+archive-webp-read,GET /media/public,200,200
+archive-webp-decode,,,
+history-byte-stable,,,
+remove-dynamic,DELETE /owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment},204,204
+pin-blocks-delete,DELETE /assets/{asset},409,409
+pinned-usage,GET /assets/{asset}/usages,200,200
+public-pin-only,GET /media/public,200,200
+public-withdrawn,GET /media/public,404,404
+final-logout,POST /logout,200,200
+after-logout,GET /owners/{owner_type}/{owner_id}/slots/{slot}/media,401,401
+no-spool-files,,,
+no-open-jobs,,,
+catalog-committed-once,,,
+all-operations-2xx,,,
+all-operations-4xx,,,
+unique-cases,,,
+delivery/archive/avif/changed,GET public variation,200,200
+delivery/archive/avif/empty-suffix,GET public variation,416,200
+delivery/archive/avif/fresh,GET public variation,304,304
+delivery/archive/avif/fresh-range,GET public variation,206,200
+delivery/archive/avif/head,HEAD public variation,200,200
+delivery/archive/avif/head-range,HEAD public variation,200,200
+delivery/archive/avif/overshoot,GET public variation,416,200
+delivery/archive/avif/precondition-order,GET public variation,412,412
+delivery/archive/avif/stale-range,GET public variation,200,200
+delivery/archive/avif/suffix,GET public variation,206,200
+delivery/archive/avif/weak-list,GET public variation,304,304
+delivery/archive/avif/weak-only,GET public variation,412,412
+delivery/archive/jpeg/changed,GET public variation,200,200
+delivery/archive/jpeg/empty-suffix,GET public variation,416,200
+delivery/archive/jpeg/fresh,GET public variation,304,304
+delivery/archive/jpeg/fresh-range,GET public variation,206,200
+delivery/archive/jpeg/head,HEAD public variation,200,200
+delivery/archive/jpeg/head-range,HEAD public variation,200,200
+delivery/archive/jpeg/overshoot,GET public variation,416,200
+delivery/archive/jpeg/precondition-order,GET public variation,412,412
+delivery/archive/jpeg/stale-range,GET public variation,200,200
+delivery/archive/jpeg/suffix,GET public variation,206,200
+delivery/archive/jpeg/weak-list,GET public variation,304,304
+delivery/archive/jpeg/weak-only,GET public variation,412,412
+delivery/archive/png/changed,GET public variation,200,200
+delivery/archive/png/empty-suffix,GET public variation,416,200
+delivery/archive/png/fresh,GET public variation,304,304
+delivery/archive/png/fresh-range,GET public variation,206,200
+delivery/archive/png/head,HEAD public variation,200,200
+delivery/archive/png/head-range,HEAD public variation,200,200
+delivery/archive/png/overshoot,GET public variation,416,200
+delivery/archive/png/precondition-order,GET public variation,412,412
+delivery/archive/png/stale-range,GET public variation,200,200
+delivery/archive/png/suffix,GET public variation,206,200
+delivery/archive/png/weak-list,GET public variation,304,304
+delivery/archive/png/weak-only,GET public variation,412,412
+delivery/archive/webp/changed,GET public variation,200,200
+delivery/archive/webp/empty-suffix,GET public variation,416,200
+delivery/archive/webp/fresh,GET public variation,304,304
+delivery/archive/webp/fresh-range,GET public variation,206,200
+delivery/archive/webp/head,HEAD public variation,200,200
+delivery/archive/webp/head-range,HEAD public variation,200,200
+delivery/archive/webp/overshoot,GET public variation,416,200
+delivery/archive/webp/precondition-order,GET public variation,412,412
+delivery/archive/webp/stale-range,GET public variation,200,200
+delivery/archive/webp/suffix,GET public variation,206,200
+delivery/archive/webp/weak-list,GET public variation,304,304
+delivery/archive/webp/weak-only,GET public variation,412,412
+delivery/latest/avif/changed,GET public variation,200,200
+delivery/latest/avif/empty-suffix,GET public variation,416,200
+delivery/latest/avif/fresh,GET public variation,304,304
+delivery/latest/avif/fresh-range,GET public variation,206,200
+delivery/latest/avif/head,HEAD public variation,200,200
+delivery/latest/avif/head-range,HEAD public variation,200,200
+delivery/latest/avif/overshoot,GET public variation,416,200
+delivery/latest/avif/precondition-order,GET public variation,412,412
+delivery/latest/avif/stale-range,GET public variation,200,200
+delivery/latest/avif/suffix,GET public variation,206,200
+delivery/latest/avif/weak-list,GET public variation,304,304
+delivery/latest/avif/weak-only,GET public variation,412,412
+delivery/latest/jpeg/changed,GET public variation,200,200
+delivery/latest/jpeg/empty-suffix,GET public variation,416,200
+delivery/latest/jpeg/fresh,GET public variation,304,304
+delivery/latest/jpeg/fresh-range,GET public variation,206,200
+delivery/latest/jpeg/head,HEAD public variation,200,200
+delivery/latest/jpeg/head-range,HEAD public variation,200,200
+delivery/latest/jpeg/overshoot,GET public variation,416,200
+delivery/latest/jpeg/precondition-order,GET public variation,412,412
+delivery/latest/jpeg/stale-range,GET public variation,200,200
+delivery/latest/jpeg/suffix,GET public variation,206,200
+delivery/latest/jpeg/weak-list,GET public variation,304,304
+delivery/latest/jpeg/weak-only,GET public variation,412,412
+delivery/latest/png/changed,GET public variation,200,200
+delivery/latest/png/empty-suffix,GET public variation,416,200
+delivery/latest/png/fresh,GET public variation,304,304
+delivery/latest/png/fresh-range,GET public variation,206,200
+delivery/latest/png/head,HEAD public variation,200,200
+delivery/latest/png/head-range,HEAD public variation,200,200
+delivery/latest/png/overshoot,GET public variation,416,200
+delivery/latest/png/precondition-order,GET public variation,412,412
+delivery/latest/png/stale-range,GET public variation,200,200
+delivery/latest/png/suffix,GET public variation,206,200
+delivery/latest/png/weak-list,GET public variation,304,304
+delivery/latest/png/weak-only,GET public variation,412,412
+delivery/latest/webp/changed,GET public variation,200,200
+delivery/latest/webp/empty-suffix,GET public variation,416,200
+delivery/latest/webp/fresh,GET public variation,304,304
+delivery/latest/webp/fresh-range,GET public variation,206,200
+delivery/latest/webp/head,HEAD public variation,200,200
+delivery/latest/webp/head-range,HEAD public variation,200,200
+delivery/latest/webp/overshoot,GET public variation,416,200
+delivery/latest/webp/precondition-order,GET public variation,412,412
+delivery/latest/webp/stale-range,GET public variation,200,200
+delivery/latest/webp/suffix,GET public variation,206,200
+delivery/latest/webp/weak-list,GET public variation,304,304
+delivery/latest/webp/weak-only,GET public variation,412,412
+delivery/original/avif/changed,GET public variation,200,200
+delivery/original/avif/empty-suffix,GET public variation,416,200
+delivery/original/avif/fresh,GET public variation,304,304
+delivery/original/avif/fresh-range,GET public variation,206,200
+delivery/original/avif/head,HEAD public variation,200,200
+delivery/original/avif/head-range,HEAD public variation,200,200
+delivery/original/avif/overshoot,GET public variation,416,200
+delivery/original/avif/precondition-order,GET public variation,412,412
+delivery/original/avif/stale-range,GET public variation,200,200
+delivery/original/avif/suffix,GET public variation,206,200
+delivery/original/avif/weak-list,GET public variation,304,304
+delivery/original/avif/weak-only,GET public variation,412,412
+delivery/original/jpeg/changed,GET public variation,200,200
+delivery/original/jpeg/empty-suffix,GET public variation,416,200
+delivery/original/jpeg/fresh,GET public variation,304,304
+delivery/original/jpeg/fresh-range,GET public variation,206,200
+delivery/original/jpeg/head,HEAD public variation,200,200
+delivery/original/jpeg/head-range,HEAD public variation,200,200
+delivery/original/jpeg/overshoot,GET public variation,416,200
+delivery/original/jpeg/precondition-order,GET public variation,412,412
+delivery/original/jpeg/stale-range,GET public variation,200,200
+delivery/original/jpeg/suffix,GET public variation,206,200
+delivery/original/jpeg/weak-list,GET public variation,304,304
+delivery/original/jpeg/weak-only,GET public variation,412,412
+delivery/original/png/changed,GET public variation,200,200
+delivery/original/png/empty-suffix,GET public variation,416,200
+delivery/original/png/fresh,GET public variation,304,304
+delivery/original/png/fresh-range,GET public variation,206,200
+delivery/original/png/head,HEAD public variation,200,200
+delivery/original/png/head-range,HEAD public variation,200,200
+delivery/original/png/overshoot,GET public variation,416,200
+delivery/original/png/precondition-order,GET public variation,412,412
+delivery/original/png/stale-range,GET public variation,200,200
+delivery/original/png/suffix,GET public variation,206,200
+delivery/original/png/weak-list,GET public variation,304,304
+delivery/original/png/weak-only,GET public variation,412,412
+delivery/original/webp/changed,GET public variation,200,200
+delivery/original/webp/empty-suffix,GET public variation,416,200
+delivery/original/webp/fresh,GET public variation,304,304
+delivery/original/webp/fresh-range,GET public variation,206,200
+delivery/original/webp/head,HEAD public variation,200,200
+delivery/original/webp/head-range,HEAD public variation,200,200
+delivery/original/webp/overshoot,GET public variation,416,200
+delivery/original/webp/precondition-order,GET public variation,412,412
+delivery/original/webp/stale-range,GET public variation,200,200
+delivery/original/webp/suffix,GET public variation,206,200
+delivery/original/webp/weak-list,GET public variation,304,304
+delivery/original/webp/weak-only,GET public variation,412,412
+rev1-duplicate,POST /dispatch,200,200
+redis-offline,,,
+redis-job-durable,,,
+redis-lost-wakeup,,,

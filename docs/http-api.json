@@ -1,0 +1,107 @@
+[
+  {
+    "method": "GET",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}",
+    "mutates": false
+  },
+  {
+    "method": "GET",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/attachments",
+    "mutates": false
+  },
+  {
+    "method": "GET",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/media",
+    "mutates": false
+  },
+  {
+    "method": "POST",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/attachments",
+    "mutates": true
+  },
+  {
+    "method": "PUT",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/attachments",
+    "mutates": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/attachments/{attachment}",
+    "mutates": true
+  },
+  {
+    "method": "PUT",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/order",
+    "mutates": true
+  },
+  {
+    "method": "POST",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/uploads",
+    "mutates": true
+  },
+  {
+    "method": "POST",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/links",
+    "mutates": true
+  },
+  {
+    "method": "POST",
+    "path": "/owners/{owner_type}/{owner_id}/slots/{slot}/multipart",
+    "mutates": true
+  },
+  {
+    "method": "GET",
+    "path": "/assets",
+    "mutates": false
+  },
+  {
+    "method": "GET",
+    "path": "/assets/{asset}",
+    "mutates": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/assets/{asset}",
+    "mutates": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/assets/{asset}",
+    "mutates": true
+  },
+  {
+    "method": "GET",
+    "path": "/assets/{asset}/usages",
+    "mutates": false
+  },
+  {
+    "method": "PUT",
+    "path": "/assets/{asset}/source",
+    "mutates": true
+  },
+  {
+    "method": "POST",
+    "path": "/assets/{asset}/conversions/{label}",
+    "mutates": true
+  },
+  {
+    "method": "GET",
+    "path": "/multipart/{session}",
+    "mutates": false
+  },
+  {
+    "method": "PUT",
+    "path": "/multipart/{session}/parts/{number}",
+    "mutates": true
+  },
+  {
+    "method": "POST",
+    "path": "/multipart/{session}/complete",
+    "mutates": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/multipart/{session}",
+    "mutates": true
+  }
+]

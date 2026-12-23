@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media library</title>
+    <link rel="stylesheet" href="./manager.css" />
+    <script type="module" src="./manager.mjs"></script>
+  </head>
+  <body
+    data-api="{{.APIBase}}"
+    data-type="{{.Owner.Type}}"
+    data-owner="{{.Owner.ID}}"
+    data-slot="{{.Slot}}"
+  >
+    <header>
+      <div class="wrap bar">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" fill="#195742" rx="6" />
+          <path
+            d="M7 23V10l9 10V10l9 13"
+            stroke="white"
+            fill="none"
+            stroke-width="2.5"
+          />
+        </svg>
+        <b>Media library</b><span class="slash">/</span
+        ><span class="owner">{{.Owner.Type}} · {{.Owner.ID}}</span>
+        <button id="refresh" class="quiet" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 6v5h-5M20 11a8 8 0 1 0-2 7" /></svg
+          >Refresh
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>{{.Slot}}</h1>
+          <p id="limits">Checking upload limits…</p>
+        </div>
+        <input id="file" type="file" hidden />
+        <button id="upload" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 16V4m-6 6 6-6 6 6M4 15v5h16v-5" /></svg
+          ><span id="upload-label">Upload file</span>
+        </button>
+      </div>
+      <nav aria-label="Media view">
+        <button id="placed" aria-pressed="true">
+          Attached <span id="count"></span>
+        </button>
+        <button id="browse" aria-pressed="false">Library</button>
+      </nav>
+      <form id="filters" hidden>
+        <input
+          type="search"
+          name="q"
+          placeholder="Search filenames"
+          aria-label="Search filenames"
+          maxlength="255"
+        />
+        <input name="tag" placeholder="Tag" aria-label="Tag" maxlength="128" />
+        <select name="order" aria-label="Sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">Filename</option>
+        </select>
+        <label><input type="checkbox" name="unused" />Unused</label>
+        <button>Search</button>
+      </form>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <section id="items" aria-label="Media" aria-busy="true"></section>
+      <button id="more" class="quiet" hidden>Load more</button>
+    </main>
+    <template id="empty">
+      <div class="empty">
+        <svg width="108" height="84" viewBox="0 0 108 84" aria-hidden="true">
+          <rect
+            x="13"
+            y="17"
+            width="68"
+            height="50"
+            rx="6"
+            fill="#cadbd1"
+            transform="rotate(-12 47 42)"
+          />
+          <g transform="rotate(6 60 43)">
+            <rect
+              x="25"
+              y="16"
+              width="70"
+              height="53"
+              rx="6"
+              fill="white"
+              stroke="#799687"
+            />
+            <path d="M31 59 49 35 65 54 75 43 89 59V63H31Z" fill="#47836a" />
+            <circle cx="73" cy="31" r="6" fill="#ecac57" />
+          </g>
+        </svg>
+        <h2></h2>
+        <p></p>
+        <button class="quiet"></button>
+      </div>
+    </template>
+  </body>
+</html>
